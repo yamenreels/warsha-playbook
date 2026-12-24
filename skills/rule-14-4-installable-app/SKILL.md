@@ -279,7 +279,37 @@ There is a decision here that belongs to the owner, and the rule should make it 
 - **Change the claim:** "Every app runs in your browser" is true today and needs no manifest; "install" and "offline" are the two words that create the obligation.
 - **Both, in stages:** change the claim now, build the mechanism next, and put the claim back when the audit passes. That is the honest sequence when the mechanism is not a day's work.
 
-**What the rule forbids is neither of the first two options; it forbids the third state**, where the claim stays and the mechanism does not arrive. That is the state the site is in today, and it is the state this file records.
+**What the rule forbids is neither of the first two options; it forbids the third state**, where the claim stays and the mechanism does not arrive. That was the state the site was in on 24 Dec 2026, and it was resolved that evening by the second option: the word became **save**, and the save was proven by a real run (section 25). The install claim is gone, so the state is no longer the forbidden one.
+
+
+## 25. The worked example, settled: both facts side by side, and the outcome
+
+This is the case the rule was written from, and as of 24 Dec 2026 it has an outcome rather than two options.
+
+**The two mechanisms, measured from outside:**
+
+| The promise | The mechanism that would deliver it | Its state, 24 Dec 2026 |
+| --- | --- | --- |
+| "Install any app" | a web app manifest, plus 192 and 512 icons, plus a service worker in scope | **absent.** `/manifest.json`, `/manifest.webmanifest` and `/site.webmanifest` all 404; no `<link rel="manifest">` in the HTML; the only icon is `/favicon.svg`. No manifest and no icons means no install prompt, no home-screen icon, no one tap. |
+| "and it keeps working offline" | a service worker with a precached shell, per-app caching and an offline page | **present and engineered.** `/sw.js` is 200, 7,173 bytes: shell precached in full, apps cached as used, a `SAVED` cache a deploy does not delete, and a per-app offline page in the person's language. |
+
+**So the promise was half true, and the true half was the harder half.** The offline work exists and is good. The install mechanism does not exist at all, and the word "install" was the thing that was wrong - not the engineering.
+
+**The outcome: the word changed to save, everywhere, and it was proven rather than asserted.** The front-door lane opened `/en/tafqit/`, pressed save, and the page reported a service worker controlling it, with one registration and a `warsha-saved` cache holding nine entries for that card. Then it cut the network and reloaded: the title came back, the heading came back, the app mounted, 906 characters of text rendered, and `navigator.onLine` was false. That is the proof of the claim the page now makes, and it is a proof of the mechanism - not of a similar mechanism, and not of the manifest's absence.
+
+**Why save and not the manifest:** the honest word costs nothing and asks nothing of a stranger. A PWA prompt is a permission dialog, and this page's pitch is that nothing leaves the person's device; asking for a permission to make that true would undercut it. The manifest remains an option if the owner ever wants the install prompt, and the rule below is what would make it honest.
+
+## 26. The general rule this case teaches
+
+**A capability claim is proven by the mechanism that delivers it, not by an adjacent mechanism that delivers something similar.**
+
+Three ways to apply it:
+
+1. **Name the mechanism before you write the claim.** "Install" needs a manifest and icons; "offline" needs a service worker with a cache; "one tap" needs an install prompt. If the mechanism is not named, the claim has no test.
+2. **Measure each half separately.** A claim with two halves - install *and* offline - has two mechanisms, and proving one proves nothing about the other. The failure mode is a lane that sees the service worker, sees that it works, and concludes the promise is kept.
+3. **When the mechanisms disagree, change the claim to match the mechanism that exists.** That is what happened here, and it is cheaper and more honest than building a manifest to justify a word.
+
+**The test:** for every capability verb on the page - install, save, sync, export, run offline, work without an account - point at the thing in the code that delivers it. A verb with no mechanism is a defect in the copy, and a verb whose mechanism is adjacent rather than exact is the same defect with better camouflage.
 
 ## 13. The objections a lane will raise
 
