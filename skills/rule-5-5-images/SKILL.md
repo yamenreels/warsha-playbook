@@ -217,3 +217,15 @@ Three things follow, and they are why this example is worth more than a tidy one
 - **What is his:** the direction, in the three lines quoted in section 2, and the 77-to-99 report which is his measurement of his client's site and not ours.
 - **Where the reel's claim was checked:** the 10% figure was read off the reel's own frame, which shows the web.dev page quoting the BBC, and is attributed there rather than adopted as ours. The 544 KB and 404 KB figures were read off `Dg0YG3UjKtf`'s frame showing the file listing. The site measurements in section 7 were taken by this lane on 24 Dec 2026 with `curl` against the live site, and the numbers in the table are the bytes returned that day.
 - **What this file does not have:** no artifact yet, in the sense of a card that shipped an oversized image and was fixed. The first such card becomes the artifact, and it belongs in section 5 when it happens.
+
+---
+
+## Verification status: not applicable on this site (24 Dec 2026)
+
+Measured on the five documents that carry the site: 0 `<img>` elements, 0 CSS background images (element, `::before`, `::after`, `list-style`), 0 `<canvas>`, `<video>`, `<iframe>` or `<picture>`, and 0 image requests. The largest contentful paint on every one of them is a paragraph of text.
+
+So the check in this file has no subject here. That is not a pass and must not be recorded as one: a rule about the largest image's format and its `loading` attribute only means something on a page with a hero image, and this site has none. Two image files exist on the origin and no page renders either: `/og.png`, referenced only from `og:image`, and `/favicon.svg`, which is browser chrome.
+
+One correction to the page list, because this rule is measured per page: the four pages in the brief are three documents. `/` is a 2,408-byte redirect shim that sets `location.replace` and never paints, and the apps listing **is** `/en/`. The measured set is `/` (shim), `/en/`, `/ar/`, `/en/about/`, `/ar/about/`.
+
+Artifact: `verification/four-checks-2026-12-24.md`, section 1.
