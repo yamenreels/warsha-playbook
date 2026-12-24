@@ -235,6 +235,22 @@ A third bound: the figure was measured at 390x844 and the sheet is populated fro
 - **Where the claim was checked:** his post was read at its source on 24 Dec 2026. Our counts were taken in the browser on 24 Dec 2026 with the script in step 1 and are recorded with their URL and their largest parent's identity; they are measurements, not estimates.
 - **What this file does not have:** the interaction cost of our own over-budget page. The count is measured; the cost is not, and section 7 says which is which.
 
+## The budget line, with its method
+
+Measured live on 24 Dec 2026 with `document.querySelectorAll('*').length`, one URL each, after load, in the browser:
+
+| Page | Elements | Depth | Largest parent | Against the 1,500 budget |
+| --- | --- | --- | --- | --- |
+| `/en/` | 1,565 | 11 | 625 (`div#shell-sheet`) | **65 over** |
+| `/ar/` | 1,565 | 11 | 625 | **65 over** |
+| `/en/about/` | 5,865 | 13 | 625 | **3,900 over (3.9x)** |
+| `/ar/about/` | 5,865 | 13 | 625 | **3,900 over (3.9x)** |
+
+**Two findings from one budget, and they are different problems.** The homepage is 65 elements over, which is a trim; the about pages are 3.9 times the budget, and the whole of the overage sits in one container - the shell's 625-child sheet holding the app list. So the homepage needs 65 elements removed and the about pages need the app list paginated once, in the shell, which would move both pages and every other page that carries the list.
+
+**The method sentence that must travel with any of these numbers:** `querySelectorAll('*').length`, one URL, the live document, after load. A count taken on the server's HTML, or summed across pages, is a different measurement and must not be compared with these - The generalisation this file corrects was in this rule's own status line, which read "5,865 elements ... on every page" and took one page's count for the population; the underlying artifact, `intake/browser-checks-2026-12-24.md`, already names the page beside every count. A population defined by one of its members is not a measurement of the population.
+
+
 ---
 
 ## Verification status: proven, and it reproduces (24 Dec 2026)
