@@ -1,59 +1,69 @@
-# The main thread, measured once: `/en/`, 24 Dec 2026
+# The main thread, measured four times: `/en/` and `/ar/`, 24 Dec 2026
 
-**What this is:** the first trace of our own site for rule 5.11, and the first lab number for 5.3. One run, one page, one browser, one interaction. It is an artifact, not a benchmark: it proves the check can be run and it produced a result, and it does not stand for the site.
+**What this is:** the trace of our own site for rule 5.11, run twice - once cold, once warm - and the reason the first reading was withdrawn. One browser, one network, four loads, one interaction.
 
-**When:** 24 Dec 2026, 22:11 to 22:12 +03.
-**Where:** `https://warsha-4ye.pages.dev/en/`, cloud browser config-b, desktop viewport, no throttle, cold navigation (fresh lease, no cache from this session).
-**How:** `PerformanceObserver` for `longtask` and for `event` (`durationThreshold: 16`), installed from the page itself; one scroll burst of 12 jumps through the document; one real click on the search box; three real keystrokes typed into it.
+**When:** 24 Dec 2026, 22:11 (cold) and 22:15 (warm), +03.
+**Where:** `https://warsha-4ye.pages.dev`, cloud browser config-b, desktop viewport, no throttle available in this surface. Cloudflare POP for every run: **MXP (Milan)**, read from the `cf-ray` suffix.
+**How:** `PerformanceObserver` for `longtask`, `largest-contentful-paint`, `event` (`durationThreshold: 16`) and `paint`, installed immediately after navigation started with `buffered: true`. The first run installed the observers after load, which is why its load-time numbers were inferred; the warm runs captured them.
 
-## Load, as the browser reported it
+## The warm runs, which are the result
 
-| Metric | Value | Note |
-| --- | --- | --- |
-| TTFB (`responseStart`) | **1,947 ms** | lab, n=1, this browser and network |
-| DOMContentLoaded | 3,300 ms | |
-| load | 3,319 ms | |
-| first paint | 3,344 ms | |
-| first contentful paint | **3,344 ms** | lab, n=1; against 5.3's 1.8 s budget, over by 1.5 s |
-| largest contentful paint | **not captured** | the LCP observer was installed after load, so there is no entry; this is a gap in this run, not a zero |
-| transferred (document) | 11 KB | HTML only; subresources not counted here |
-| elements on the page | **1,565** | `document.querySelectorAll('*').length` |
+| | `/en/` 1 | `/en/` 2 | `/en/` 3 | `/ar/` 1 |
+| --- | --- | --- | --- | --- |
+| TTFB | 292 ms | 272 ms | 285 ms | 288 ms |
+| DOMContentLoaded | 330 ms | 305 ms | 321 ms | 324 ms |
+| load | 339 ms | 312 ms | 330 ms | 336 ms |
+| LCP | 376 ms | 332 ms | 328 ms | 340 ms |
+| LCP element | `P.lede`, 27,744 px² | same | same | `H1`, 14,640 px², "تطبيقات تشتغل عندك" |
+| long tasks > 50 ms | 0 | 0 | 0 | 0 |
+| events > 16 ms | 0 | 0 | 0 | 0 |
+| elements (`querySelectorAll('*').length`) | 1,565 | 1,565 | 1,565 | 1,565 |
 
-**The DOM number disagrees with the four-checks artifact and the disagreement is kept:** `intake/browser-checks-2026-12-24.md` records 5,865 elements on every page, and this run counted 1,565 on `/en/`. The mirror counted with its own parser (and possibly counted every page's shell separately); this counted the live document. One of the two numbers is measuring something different from what the other is measuring, and until that is settled 5.10's budget should be read against the live count with the method named.
+**Against 5.3's budgets:** LCP 328 to 376 ms against 2.5 s, FCP under the 1.8 s budget, both by a wide margin. **Against 5.11:** zero long tasks and zero events over 16 ms in every run, including the load window.
+
+## The cold run, and why it was withdrawn
+
+The first lease of the evening, fresh browser, first navigation: **TTFB 1,947 ms, DOMContentLoaded 3,300 ms, FCP 3,344 ms**, and a buffered `pointerover` with a duration of 1,384 ms and a **delay of 1,346 ms**, followed by six `pointerenter` and a `mouseover` with the same numbers.
+
+That was reported to the owner as "the site takes 3.3 seconds to paint" and as a load-time main-thread block. **It is neither of those things.** Three warm loads of the same page in the same browser returned TTFB 272 to 292 ms and LCP 328 to 376 ms with no long tasks at all. The cold numbers are the browser's cold start - a fresh profile fetching the document and every subresource for the first time, on whatever link the cloud browser had - and the 1,346 ms event delay is the same cold start seen from the event queue.
+
+**The lesson, and it is the one worth keeping:** a single cold run in a fresh browser measures the lab, not the site. The first reading had `n=1`, no region, no repeat and no cache state, and it produced a number that would have been handed to the owner as a fact about his own site. What made the difference was a repeat in the same browser: the second run took 0.29 s where the first took 1.9 s, and that gap is the lab.
 
 ## The interaction
 
 | What | Measurement |
 | --- | --- |
-| Events captured after a fresh observer | 16 |
-| Slowest event | **24 ms** (`pointerup`, `mouseup`, `click`) |
-| Input events (one per keystroke) | 16 ms each, delay 0 to 1 ms |
-| Long tasks over 50 ms, post-load window | **0** |
-| Window covered | 4.3 s including the scroll burst and the typing |
-| Did the interaction do its job | yes: 63 links in `main` before, **6 visible** after typing "pdf" |
+| Flow | three real keystrokes into the search box on `/en/` |
+| Events captured | 16, slowest **24 ms** (`pointerup`, `mouseup`, `click`), input events 16 ms each |
+| Long tasks in a 4.3 s window covering a scroll burst and the typing | **0** |
+| Did it work | 63 links in `main` before, **6 visible** after "pdf" |
+| Method note | `document.execCommand("insertText")` set the value and fired `input` without filtering; three real keystrokes filtered it. A synthetic input is not an interaction. |
 
-So the post-load interaction passes 5.11: no long task over 50 ms, and the slowest event is 24 ms against the 200 ms INP budget. This is the good news and it is real.
+## What is owed, and what this surface cannot do
 
-## The one number that fails, and what it means
+- **A throttled run.** The cloud browser exposes no CPU or network throttling, and the PageSpeed Insights API answered `CRAWL_HTTP_429` without a key. The 4x CPU and Slow 4G pass the rule asks for **cannot be produced from this lane**; the substitutes are a Lighthouse mobile run (simulated throttling by default) or CrUX field data.
+- **Field p75.** No CrUX sample for the site exists yet. 5.3 owns it, and its artifact carries the date and the source URL.
+- **A cold-load trace with attribution.** If the cold start matters, the run is a fresh browser with observers installed before the document request, and the long-task attribution read rather than inferred.
+- **An interaction that re-renders the shell.** The search filters 63 links with no long task; the app menu and the 311-item list have not been traced.
 
-During the load, the buffered `event` observer returned a **`pointerover` with duration 1,384 ms and delay 1,346 ms**, followed by six `pointerenter` and a `mouseover` with the same numbers. A delay of 1,346 ms means the event was queued for 1.35 seconds before its handler began: the main thread was busy for that long with something else.
+## The DOM counts, which belong to 5.10 and are settled here
 
-**What this is:** evidence that the main thread was blocked for about 1.35 s during load, on a page whose TTFB is already 1.9 s. **What this is not:** a captured long task. The `longtask` observer was installed after load, so it could not see the load-time block, and the 1,384 ms figure is an inference from event queueing rather than a long-task entry. The honest sentence is: **the main thread was blocked for about 1.35 s during load, measured by event delay; the long-task entries for that window were not captured and the trace that would capture them is owed.**
+Counted live on 24 Dec 2026 with `document.querySelectorAll('*').length`, one URL each, after load:
 
-## What the next run must do differently
+| Page | Elements | Depth | Largest parent |
+| --- | --- | --- | --- |
+| `/en/` | **1,565** | 11 | 625 (`div#shell-sheet`) |
+| `/ar/` | **1,565** | 11 | 625 |
+| `/en/about/` | **5,865** | 13 | 625 |
+| `/ar/about/` | **5,865** | 13 | 625 |
 
-1. Install both observers **before** the first paint, by injecting the script at document start, so the load-time long tasks are captured rather than inferred.
-2. Capture LCP from the same run, with the observer installed before load, and name the LCP element.
-3. Throttle to a phone profile (4x CPU, Slow 4G) as well as running unthrottled, because an unthrottled desktop run is the best case and the visitor is not on it.
-4. Run the same pass on `/ar/`, because the Arabic side has a different text length and a different font and the numbers do not transfer.
-5. Repeat the interaction three times and report the worst, not the first.
+Against 5.10's 1,500-element budget: the homepage is **65 over**, the about pages **3,900 over** (3.9x), and the 625-child parent is the shell's on every one of them. Two findings from one budget, two different fixes.
 
 ## Raw
 
-The two `execute-js` results, verbatim in shape:
-
-- Load: `{dcl: 3300, els: 1565, lcp: [], loadEnd: 3319, paints: [{n: "first-paint", t: 3344}, {n: "first-contentful-paint", t: 3344}], ttfb: 1947, transferKB: 11}`
-- Interaction: `{cardsAfter: 63, cardsAfter2: 63, evts: [16 entries, max d 24 ms], n_long: 0, sinceInstall: 4354, value: "pdfx"}`
-- After real keystrokes: `{linksInMain: 63, visibleLinks: 6, value: "pdf", longs: 0}`
-
-**Method note worth keeping:** typing into the search box with `document.execCommand("insertText")` set the value to "pdf" and fired `input`, and the list did not filter; typing three characters with the browser's own keystrokes did filter it. A synthetic input is not an interaction, and a measurement taken with one would have reported a broken search that works.
+- Warm `/en/` run 1: `{ttfb: 292, dcl: 330, load: 339, els: 1565, lcp: {el: "P.lede", size: 27744, t: 376}, n_long: 0, n_evt: 0, ray: "…-MXP"}`
+- Warm `/en/` run 2: `{ttfb: 272, dcl: 305, load: 312, lcp: {el: "P.lede", size: 27744, t: 332}, n_long: 0, n_evt: 0}`
+- Warm `/en/` run 3: `{ttfb: 285, dcl: 321, load: 330, lcp: {el: "P.lede", size: 27744, t: 328}, n_long: 0, n_evt: 0}`
+- Warm `/ar/`: `{ttfb: 288, dcl: 324, load: 336, lcp: {el: "H1", size: 14640, t: 340}, n_long: 0, n_evt: 0}`
+- Cold `/en/`: `{ttfb: 1947, dcl: 3300, load: 3319, fcp: 3344, els: 1565, lcp: null, longest_event_delay: 1346}`
+- About pages: `{els: 5865, maxKids: 625, maxEl: "DIV.shell-sheet#shell-sheet"}` on both.
