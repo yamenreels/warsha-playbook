@@ -8,7 +8,7 @@ primary-agent-roles: [task_agent]
 
 **Scope:** [site] | [agents] | [both] | [server] | [paid]
 **Door:** incident | instruction (his, <date>) | incident, confirmed by instruction
-**Status:** proven | no artifact yet | held (trigger: <the thing that makes it apply>)
+**Status:** proven with its artifact | owed, with the artifact named and its producer named | not enforceable with what we have, with what would move it
 
 This file is the rule, not a summary of it. Everything a lane needs to execute the rule and to prove it executed it is here. If something is missing, the file says so in the section where it is missing rather than leaving the gap silent.
 
@@ -85,6 +85,10 @@ This file is the rule, not a summary of it. Everything a lane needs to execute t
 A lane writing the next rule skill copies this file, keeps the section order, and fills it. The order is not decoration: a reader who wants the rule reads section 1, a reader who wants to know whether to trust it reads section 5, and a reader executing it reads section 3 and 4.
 
 **The length rule.** Five thousand words is the floor for a rule skill in this repository, and it is not a target to be reached by repeating. The ways a rule skill honestly reaches it:
+
+**A rule that arrives as a product gets two lines, not one.** What we can take is the practice; what blocks the package is named beside it, with the reason. A credit that says only "credited" hides the useful half, which is why the thing is not adoptable here: React only, paid, server-side, a vendor whose data we cannot check. The practice is ours to use; the package waits for the stack that could carry it.
+
+**The shape of the work, which is why the floor is five thousand and not two:** the first draft is the *what* - the rule, its source, the failure. The additions are the *how* - the per-case handling, the command that produces each number, the exception path, the walkthrough. A skill that stops at the first draft is a skill a lane can agree with and cannot execute, and the floor is set where the how becomes unavoidable.
 
 - The steps carry the exceptions and the per-case handling, not one happy path.
 - The check is written out per claim class, with the command that produces it.
