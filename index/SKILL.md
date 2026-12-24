@@ -36,15 +36,15 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 1.3 | Names that come from data are not in the JSON file | `site/server` | not written |
 | 1.4 | Arabic reads right to left, and that is a layout rule, not a font | `site` | not written |
 | 1.5 | Dates, numbers and currency are per-language, not per-site | `site` | not written |
-| 2.1 | No secret in anything the browser receives | `site` | not written |
-| 2.2 | Security headers are set, and tightened | `site` | not written |
-| 2.3 | Look for exposed files and secrets in git history, and rotate what you find | `site` | not written |
-| 2.4 | Unused packages and stale dependencies are attack surface | `site` | not written |
+| 2.1 | No secret in anything the browser receives | `site` | `skills/rule-2-1-no-secret-in-the-browser/` - exposure half owed |
+| 2.2 | Security headers are set, and tightened | `site` | `skills/rule-2-2-security-headers/` - one curl from proven |
+| 2.3 | Look for exposed files and secrets in git history, and rotate what you find | `site` | owed - `intake/owed-rules.md`, producer: the site lane |
+| 2.4 | Unused packages and stale dependencies are attack surface | `site` | owed - `intake/owed-rules.md`, producer: the site lane |
 | 2.5 | Treat every string a user can influence as a payload, and test it on a local copy, never production | `site` | `skills/rule-2-5-strings-as-payloads/SKILL.md` |
-| 3.1 | Deletion is blocked at the tool, not by asking nicely | `server` | not written |
-| 3.2 | Every migration runs in a transaction | `server` | not written |
-| 3.3 | The agent that writes queries gets a read-only user | `server` | not written |
-| 3.4 | Anything that runs on production is measured with EXPLAIN ANALYZE first | `server` | not written |
+| 3.1 | Deletion is blocked at the tool, not by asking nicely | `server` | owed - `intake/owed-rules.md`, producer: whoever holds the database |
+| 3.2 | Every migration runs in a transaction | `server` | owed - `intake/owed-rules.md`, producer: whoever holds the database |
+| 3.3 | The agent that writes queries gets a read-only user | `server` | owed - `intake/owed-rules.md`, producer: whoever holds the database |
+| 3.4 | Anything that runs on production is measured with EXPLAIN ANALYZE first | `server` | owed - `intake/owed-rules.md`, producer: whoever holds the database |
 | 4.1 | A deploy is only zero-downtime if the old thing still works while the new thing starts | `site` | not written |
 | 4.2 | Backward-compatible before you cut over | `site` | not written |
 | 4.3 | A rollback is a deployment you have performed, and the schema has to allow it | `site` | `intake/harvest-batch5.md (4.3)` |
@@ -99,6 +99,7 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 14.5 | A page is not done until its markup is semantic | `site` | `skills/rule-14-5-markup-semantics/SKILL.md` |
 | 14.6 | The page must not look like the template it was built from | `site` | `skills/rule-14-6-not-the-template/SKILL.md` |
 | 14.7 | One direction, carried from the image to the button | `site` | `intake/rule-14-7-one-direction.md` |
+| 14.8 | The eighteen-item AI-look audit (number provisional) | `site` | `skills/rule-14-8-the-ai-look-audit/` |
 
 ## Held until the stack changes
 
@@ -236,6 +237,11 @@ Rules that arrive from research rather than from a reel land the same way as a r
 - 24 Dec 2026 - **`plan/direction-2026-12-24.md` written**, from the parent's content and nothing added: the direction in his words («بدي الموقع متل هاد تماما» over the sorvine reference), the palette with an 8:1 accent contrast floor recorded as a decision rather than the mint's 12:1, the type with Cairo, Alexandria and Reem Kufi measured and rejected as heavier, the structure he approved, what was refused from the reference and why (`--u` scaling, the 35-39px heading scale, the three-column landing grid), the install claim settled as **save** everywhere with the offline proof, and the one open item - the h1 size - stated as pending. This is the artifact 7.10 was owed.
 
 - 24 Dec 2026 - **Batch 9 written: 7.12, 7.13, 7.14, 7.15**, each its own skill over 5,000 words. 7.12 keeps a video job in five step files and its own check is owed because no video job exists; 7.13 states the two orders and is proven for the plan half by nine batch plans and owed for the test half, because no red check has been run in this repository; 7.14 is proven tonight - five techniques, five commits, one read-not-applied with the reason - and 7.15 was reviewed against the repository's ten vendor names, all ten examples with a verification clause, zero subjects. `plan/skill-batch-9.md` records the batch and says plainly that it was written after the skills rather than before them, which is 7.13's own order broken in the batch that states it.
+
+- 24 Dec 2026 - **Batch 10 written: 2.1 and 2.2**, with their gaps named and a runnable check each, per the parent's decision. 2.1 carries the eight hiding places, the execution-versus-exposure split in his words, the publishable-key test and the scan as one script with an exit code; its exposure half is owed because the corpus measures execution. 2.2 carries the eleven-row header table with expected values, the tightening order, the canary that closes the gate's blind spot (a check that reads the same file as the header cannot detect that file's error), and the one `curl` that turns it from owed into proven. **2.3, 2.4 and all four of section 3 are held as owed entries** in `intake/owed-rules.md`, each with its artifact and producer named, rather than written as eight files whose status lines would all say owed.
+- 24 Dec 2026 - **14.4 settled**: the word became **save** everywhere and it was proven by a run - one registration, a `warsha-saved` cache with nine entries for the card, the network cut, the app mounted with 906 characters and `navigator.onLine` false. The file now carries both facts side by side and the general rule: a capability claim is proven by the mechanism that delivers it, not by an adjacent mechanism that delivers something similar.
+
+- 24 Dec 2026 - **14.8 written: the eighteen-item AI-look audit**, from reel `DhVnbmBTDdo` (24 Dec 2026, 56.7 s, forwarded with no words). Eighteen items in the reel's order, each with a check a lane can run and a replacement for what it removes; the score stated plainly as directional rather than a measurement, with the counts that produce it; item 10 read as ours - a utility catalogue whose claim is that nothing leaves the device, so fashion, agency-portfolio and imaginary-product shapes are off-brand even when beautiful. Sits beside 14.6 with a CONFLICTS record in both files: 14.6 governs a page we ship, 14.8 governs a page we are judging, and the stricter wins where they touch. Status: proven by its source, not by us - no full run of the eighteen has been scored on a page of ours yet.
 
 ## Provenance
 
