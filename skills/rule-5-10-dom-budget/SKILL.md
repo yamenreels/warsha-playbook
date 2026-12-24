@@ -8,7 +8,7 @@ primary-agent-roles: [task_agent]
 
 **Scope:** [site]
 **Door:** instruction (external source, 24 Dec 2026), with our own measurement on the same day
-**Status:** proven by our own measurement: the page is 3.9 times over the node budget and 10.4 times over the children limit, and the numbers are in section 7
+**Status:** proven with its artifact, and reproduced: 5,865 elements, depth 13 and a 625-child parent on both about pages, 1,565 elements on the homepage, identical on a second navigation at 390x844. Two definitions are pinned in section 7 because they change what the number means.
 
 This file is the rule, not a summary of it. Everything a lane needs to execute the rule and to prove it executed it is here. If something is missing, the file says so in the section where it is missing rather than leaving the gap silent.
 
@@ -216,6 +216,15 @@ The site lane's numbers for our pages are the same as the ones in this file - 1,
 - **The comparison to make when two numbers differ** is therefore the method, not the number: viewport, load state, whether the page was the built site or a preview, and which browser. If the four match and the numbers differ, that is a finding. If they do not match, the numbers are two measurements of two things.
 
 So the number a lane reports carries its method in the same line: `5,865 nodes at 390x844 after networkidle2 on the built site`. A count without its method is a number that cannot be compared, which is the same failure 5.12 names for byte budgets.
+
+### Two definitions that change what the number means
+
+The reproduction was exact - 5,865, 1,565 and 625 all came back the same on a second run - and it also showed two things the first reading left implicit, both of which the rule now fixes.
+
+1. **An element count is not a node count.** `getElementsByTagName('*')` gives 5,865 on `/en/about/`; the same page has **12,321 DOM nodes** once text nodes are counted, a factor of 2.1. A gate that counts nodes and a gate that counts elements disagree by that factor on this site while both being right, so the budget's 1,500 is an **element** budget and any gate that counts nodes must scale it or say which it measures.
+2. **The 625-child parent belongs to the shell, not to the page.** It is `div#shell-sheet`, the app menu every page carries: the homepage has the same 625 children and 631 child nodes. So the correct statement is "the shell's sheet has 625 children on every page", not "the about page has 625" - which changes the fix from a page change to a shell change, and it is the difference between paginating one page and paginating the app list once.
+
+A third bound: the figure was measured at 390x844 and the sheet is populated from the catalogue at load, so it should be viewport-independent, but that was not verified at other widths.
 
 ## 8. Provenance
 
