@@ -8,7 +8,7 @@ primary-agent-roles: [task_agent]
 
 **Scope:** [site]
 **Door:** instruction (external source, 24 Dec 2026)
-**Status:** no artifact yet: the five queries are written in section 4 and have not been run across our pages; the one measurement we have is in section 7
+**Status:** proven with its artifact: the five queries ran on `/en/`, `/ar/`, `/en/about/` and `/ar/about/` at 390x844 on 24 Dec 2026, all four pass, and the same script run over a 644-page local mirror found 16 fields with no accessible name, 56 labelled only by a placeholder, 2 images without `alt` and 3 broken PNGs behind them. The artifact is `warsha-playbook-four-checks.md`.
 
 This file is the rule, not a summary of it. Everything a lane needs to execute the rule and to prove it executed it is here. If something is missing, the file says so in the section where it is missing rather than leaving the gap silent.
 
@@ -220,6 +220,14 @@ A lane that runs the six queries and reports a pass has reported the mechanical 
 **What a lane should have done differently.** The `lang` and `dir` attributes should have been part of the page shell from the first commit, because they are two attributes on one element and they are the cheapest of the five defects to prevent and the most expensive to notice. The `h1` decision should have been made once, in the shell, with the rule that a card's title is an `h2`; instead it is a decision each card makes again.
 
 **What to do the next time a card ships.** Run the six queries on the built page, paste the line from step 3 into the card's report, and add the card's `h1` level to its own file. That is two minutes per card, and it is the difference between a site whose semantics are a property and a site whose semantics are an accident. The first full run is the artifact this file is waiting for, and it is cheap: the six queries against the two homepages and the two about pages, recorded with their URL and their time, would turn the status line at the top of this file from "no artifact yet" into a number.
+
+### The first real run, and what it found
+
+The four shell pages pass all five queries: one `h1` each; the app filter carries `aria-label` in both languages; 694 `a[href]` and 2 `button` on the listing, 1,026 and 2 on the about pages, no inline `on*` on a non-native element, no `role=button` on a non-native, no anchor without `href`; `lang` and `dir` correct on both sides.
+
+Behind them, on the app pages, the same script finds the failures that make the rule worth having: **16 fields with no accessible name at all** (three in cyberchef, one in mdnotes, one in pdftotext, three in runningpace, each in both languages), **56 more labelled only by a placeholder**, **2 images without `alt`**, and **3 PNGs that 404 live** on the CyberChef pages. Total writable fields on the site: 626.
+
+Two things the run found that are worth carrying. The `/` document is a 2,408-byte redirect shim with `lang="ar" dir="rtl"` and no `h1`, so a gate that scores the raw `/` document would fail query 1 on a page that never paints - the rule's unit is the rendered page, which is why the shim is judged as a document rather than as a page. And the mobile menu button on `/en/` at 390 px reads "Menü", Turkish, on an English page: a copy bug rather than a markup failure, recorded here because a lane reading the artifact will meet it.
 
 ## 8. Provenance
 
