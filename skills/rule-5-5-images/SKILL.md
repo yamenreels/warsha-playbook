@@ -8,7 +8,7 @@ primary-agent-roles: [task_agent]
 
 **Scope:** [site]
 **Door:** instruction (his, 24 Dec 2026)
-**Status:** no artifact yet on the shell pages, and that is a measurement: the pages measured below carry zero images. The rule binds the first card that ships one.
+**Status:** not enforceable on this site today, and that is the measured verdict rather than a pass: on all four shell pages there are 0 `<img>`, 0 CSS background images, 0 canvas, video, iframe or picture, 0 image requests, and the LCP element is a paragraph of text. 36 of 644 pages do carry images, all inside apps; the rule binds them, and its first real finding is 8 tags on the two CyberChef pages pointing at three PNGs that all 404 live.
 
 This file is the rule, not a summary of it. A lane should be able to execute it, prove it executed it, and know when it may set it aside, without opening anything else.
 
@@ -207,6 +207,12 @@ Three things follow, and they are why this example is worth more than a tidy one
 **What a lane should have done differently:** nothing yet, because nothing has shipped an image. **What it should do the next time:** before the first raster image lands, run steps 1 to 4 on the card's own document, put the numbers in the card's record, and add the card to the gate's list. The measurement above is the baseline that makes "nothing changed" provable later.
 
 **A second worked case, from the reels rather than our site:** the 544 KB `logo.png` in `Dg0YG3UjKtf`. What the rule does with it, in order: item 5 asks whether an SVG logo exists (a logo almost always does, and this one is a logo), so the PNG is deleted rather than converted. If the source were a photograph, item 1 gives WebP, item 2 caps it at twice its rendered width, and the 404 KB `.webp` beside it would fail item 2 as well. One file, three items, and the answer for a logo is not "compress it", it is "stop shipping it as a raster image".
+
+### The first real run: there was nothing to audit
+
+The audit ran on `/en/`, `/ar/`, `/en/about/` and `/ar/about/` at 390x844 on 24 Dec 2026, and the honest answer is in the numbers: zero `<img>` elements, zero CSS background images (element, `::before`, `::after`, `list-style-image`), zero `picture`, canvas, video, iframe or `object`, and zero image requests on all four pages. The only network cost is `shell.css` 23,735 bytes, `shell.js` 15,156 bytes and the catalogue JSON at 117,755 and 154,397 bytes. The 55 SVGs on the listing pages are inline icons, not files. The LCP element is `<p class="lede">` on every page, so the rule's central question - does the first image the visitor sees carry `loading="lazy"` - has no subject.
+
+The rule therefore records **not-applicable** for the shell, not proven, because a rule that reports a pass on a page with nothing to check is the vacuous tick the dashboard guide warns about. What it does find is on the pages behind the shell: 36 of 644 pages carry images, 44 tags in all, all inside apps; 36 are empty preview slots with `alt=""`, which is correct; the 8 tags on the two CyberChef pages point at `cook_male-32x32`, `cyberchef-128x128` and `fork_me`, which all return 404 live; an inline data-URI badge has no `alt`; and 0 of the 44 carry `loading="lazy"`. That is the rule's first real finding, and it is on a card rather than on the shell.
 
 ## 8. Provenance
 
