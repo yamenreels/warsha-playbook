@@ -40,6 +40,7 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 2.2 | Security headers are set, and tightened | `site` | not written |
 | 2.3 | Look for exposed files and secrets in git history, and rotate what you find | `site` | not written |
 | 2.4 | Unused packages and stale dependencies are attack surface | `site` | not written |
+| 2.5 | Treat every string a user can influence as a payload, and test it on a local copy, never production | `site` | `intake/batch-ledger.md (2.5)` |
 | 3.1 | Deletion is blocked at the tool, not by asking nicely | `server` | not written |
 | 3.2 | Every migration runs in a transaction | `server` | not written |
 | 3.3 | The agent that writes queries gets a read-only user | `server` | not written |
@@ -54,6 +55,10 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 5.6 | Ship only the JavaScript the page uses, and never let it block the first paint | `site` | not written |
 | 5.7 | Fonts swap, and a third-party embed loads when the visitor reaches it, not before | `site` | not written |
 | 5.8 | Measure the visitor's device, not yours | `both` | not written |
+| 5.9 | A script that decides what to load is inline in the head, tiny, and measured | `site` | `intake/batch-ledger.md (5.9)` |
+| 5.10 | The DOM has a budget: 1,500 nodes, depth 32, no parent over 60 children | `site` | `intake/batch-ledger.md (5.10)` |
+| 5.11 | Nothing on the main thread runs over 50 ms, and a late-painting interaction fails the page | `site` | `intake/batch-ledger.md (5.11)` |
+| 5.12 | A performance budget is a number that fails the build | `site` | `intake/batch-ledger.md (5.12)` |
 | 6.1 | GEO is the same job as SEO with a different reader, and the reader is a model | `site` | not written |
 | 6.2 | Write the page so an answer engine can quote it | `site` | not written |
 | 6.3 | Track before you rewrite, and do not buy a tracker until the free check says you need one | `site` | not written |
@@ -71,6 +76,20 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 7.11 | Read a plugin's repo before you install it | `both` | not written |
 | 7.12 | Five steps from one line to a video | `site` | not written |
 | 7.13 | Plan first, test first | `both` | not written |
+| 7.14 | Apply a technique in the session you read it | `agents` | `intake/rule-7-14-apply-in-session.md` |
+| 7.15 | State the practice, not the tool | `agents` | `intake/rule-7-15-concept-not-tool.md` |
+| 7.16 | A plan is read and corrected before the first file is touched | `agents` | `intake/rule-7-16-plan-read-before-first-edit.md` |
+| 7.17 | Every tool gets the least permission the task needs | `agents` | `intake/rule-7-17-least-privilege-tools.md` |
+| 7.18 | The diff is read before it is accepted, and the reader can explain it | `agents` | `intake/rule-7-18-read-the-diff.md` |
+| 7.19 | The last thirty per cent is work, so plan for it | `agents` | `intake/rule-7-19-last-thirty-percent.md` |
+| 7.20 | Never hold private data, untrusted content and an outbound channel at once without a gate | `agents` | `intake/rule-7-20-lethal-trifecta.md` |
+| 7.21 | Fail fast, print the error, log to a file; a hang is worse than a crash | `agents` | `intake/rule-7-21-fail-fast-and-log.md` |
+| 7.22 | Build a reference implementation of the target state, then port one file at a time | `agents` | `intake/batch-ledger.md (7.22)` |
+| 7.23 | Put a coverage floor in place before an agent refactors | `agents` | `intake/batch-ledger.md (7.23)` |
+| 14.1 | Write tests, not too many, mostly integration | `site` | `intake/batch-ledger.md (14.1)` |
+| 14.2 | Font sizes in rem, borders and hairlines in px | `site` | `intake/batch-ledger.md (14.2)` |
+| 14.3 | Mobile-first means the base stylesheet is the small screen | `site` | `intake/batch-ledger.md (14.3)` |
+| 14.4 | An installable app needs HTTPS, a manifest, a service worker and a passing audit | `site` | `intake/batch-ledger.md (14.4)` |
 
 ## Held until the stack changes
 
@@ -89,6 +108,21 @@ Each of these is real engineering from a reel, and none of it is something a sta
 | H9 | Uber's dispatch | `server` | not written |
 | H10 | One query, not one per row | `server` | not written |
 | H11 | Cache the read that is asked for most | `server` | not written |
+| H12 | Prefer union types over enum in TypeScript | `server` | held: the first TypeScript in the tree |
+| H13 | Compose with children instead of drilling props | `server` | held: the first React component in the tree |
+| H14 | The check and the write are one statement, or the row is locked | `server` | `intake/rule-H14-race-conditions.md` |
+
+## Amended by the research pass, 24 Dec 2026
+
+Seven rules gained material rather than a new number, because the new source said what the rule already said or added a detail that belongs where the rule lives. The full record is `intake/batch-ledger.md`.
+
+- **5.3** gained the budgets: LCP 2.5 s, FCP 1.8 s, INP 200 ms, CLS 0.1, field p75, and the instruction to report p99 beside p95. Four sources (Hsoub Academy, web.dev, a Habr post from OK, Dicoding).
+- **5.5** gained the native `loading` attribute with no JavaScript library, and video and audio: lazy below the fold, never on the largest element. The rule now reads about the largest element rather than about images.
+- **5.6** gained three transport items: limit the request count, serve over HTTP/2 or 3, no redirect chains.
+- **5.7** gained self-hosted CSS and fonts, no third-party font loaders, and a written count of render-blocking resources.
+- **5.8** gained the field-versus-lab distinction and per-device field monitoring with an alert threshold and a period comparison.
+- **7.1** gained its missing mechanism: the lane takes its own screenshot in the run, and a person still performs the real gesture.
+- **7.17** gained the scoped exception that settles the autonomy disagreement: inside a disposable container with no reach beyond it a lane may run without per-action prompts; the moment it can reach something real, least privilege and a read before accept govern.
 
 ## What is in this file that is not a rule
 
@@ -121,12 +155,18 @@ Every reel he sends gets downloaded, watched and turned into rules in this repos
 5. **Where it goes.** Into the rule that already owns the subject. A new rule number is a last resort, and a second repository is never the answer.
 6. **Close the loop.** Add a line to the change log below: date, reel code, and what happened.
 
+## Intake
+
+Rules that arrive from research rather than from a reel land the same way as a reel: read against the rules by claim, then a new number, a credit, a collapse, or a recorded reason for carrying nothing. `intake/batch-ledger.md` is the decision record for every item, and `intake/batches/` holds each batch verbatim, with its links and its coverage caveats. A rule that needs its own home before its skill is written gets a file under `intake/`; the skill absorbs it when it is written.
+
 ## Change log
 
 - 24 Dec 2026 - merge of 27 site reels (34 items), the agents reel (11 items) and the GEO reel (8 items) into one playbook: 44 rule entries, seven collapse sites, three conflicts settled.
 - 24 Dec 2026 - `DexhW0bid8A` read and rejected as an advertisement: 0 rules, its one practice credited to 7.7.
 - 24 Dec 2026 - `Df_gpmQDMZq` read: rule 6.4 added (a free audit before a paid tracker), its tool identified from the reel's own frame rather than its words.
 - 24 Dec 2026 - `Dg9t5OMBvCZ` and `Dg0YG3UjKtf` read, both on speed: rules 5.5 to 5.8 added and H10, H11 held. The two reels' image items were complements, not duplicates.
+- 24 Dec 2026 - reel `DhTOFHIIDV8` (87 s, الحسن الشريف, item 1 of a ten-part series) read: one new held rule, H14, race conditions, triggered by the first endpoint that writes a limited resource. The series' item 2, a list page sending 501 queries, is already H10 and should arrive as a credit. Entry count 72 to 73.
+- 24 Dec 2026 - creators research intake: 36 items across 17 languages. 19 new numbered rules (2.5, 5.9 to 5.12, 7.14 to 7.23, 14.1 to 14.4), 2 new held (H12, H13), 7 rules amended (5.3, 5.5, 5.6, 5.7, 5.8, 7.1, 7.17), 11 duplicates collapsed, 2 languages carried nothing. Entry count 51 to 72. Ledger: `intake/batch-ledger.md`.
 - 24 Dec 2026 - the playbook split: this index, one skill per rule, `template/SKILL.md` as the shape. Three rules written in full (5.5, 7.1, 6.4); the rest indexed and not written. The merged file is kept as `archive/playbook-merged-2026-12-24.md`, as the archive and not the source.
 
 ## Provenance
