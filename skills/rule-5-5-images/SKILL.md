@@ -16,6 +16,8 @@ This file is the rule, not a summary of it. A lane should be able to execute it,
 
 Every raster image a page ships is served in a modern format, at no more than twice the width it is rendered at, with its box reserved before it loads, and the one image the visitor sees first is never deferred.
 
+That is the usual case of a more general rule, which the third and fourth sources forced: **the rule is about the largest element in the first viewport, and it is not always an image.** A `<video>` or `<audio>` that is the largest thing the visitor sees obeys the same rule, and the native `loading` attribute now reaches both, so the mechanism is the same one item 3 already asks for.
+
 That sentence is breakable in a diff, which is the test. A reviewer can look at a page or a patch and say "this breaks 5.5" without asking anyone. The rule is broken by any of the following, and by nothing else:
 
 1. A raster image served as PNG or JPEG where a WebP or AVIF variant could be served instead. The exception is a PNG that is the product's own output (a file the visitor downloads), not a decoration.
@@ -26,6 +28,8 @@ That sentence is breakable in a diff, which is the test. A reviewer can look at 
 6. A `srcset` that offers only one width, or a `sizes` attribute that does not match the layout's breakpoints, so the browser downloads the largest variant for a phone.
 7. An oversized image inside a card's own document that the shell's gate never reads, because the card is a separate page with its own head.
 8. An image in the service worker's precache list that the visitor will not see until they open that card, which makes the install heavier than the first paint.
+9. A JavaScript lazy-load library in the bundle where the native `loading` attribute does the same job for free.
+10. A below-the-fold `<video>` or `<audio>` with no `loading="lazy"`, or one whose `preload` or `autoplay` makes the browser fetch it before the visitor is anywhere near it.
 
 The rule is **not** broken by a decorative CSS background image that is a gradient, an inline SVG under 4 KB, a data URI under 2 KB, or a below-the-fold image that carries `loading="lazy"` and `decoding="async"`. Those are the correct implementation, not exceptions to it.
 
@@ -81,6 +85,7 @@ done | sort -rn > /tmp/image-bytes.txt
 **Step 7. Reserve the box.** Every `<img>` carries `width` and `height`, or its container carries `aspect-ratio`. This is the half of the rule that is not about bytes: an image that arrives into an unreserved box moves the text under the reader's thumb, which is worse than a slower load.
 
 **Step 8. Set the loading policy by class.** The LCP image: no `loading` attribute at all (eager is the default), `fetchpriority="high"`, and a `<link rel="preload">` only if the image is part of the shell and appears on every page. Below fold: `loading="lazy"` and `decoding="async"`. App assets: whatever the app needs, and never `loading="lazy"` on the first frame of a canvas app. Icons: inline.
+**The same policy, for media.** A `<video>` or `<audio>` below the fold carries `loading="lazy"` and usually `preload="none"`, and it is never the element the visitor sees first: a video used as the LCP element must not be lazy, and a poster image on a lazy video is not fetched until the element nears the viewport, which is the behaviour to rely on rather than a `<video preload="metadata">` that fetches on load. A lazy video also does not autoplay until it approaches the viewport, so a card that autoplays on open is not made lazy by accident. And no JavaScript library does this job: the attribute is native now, and a library for it is bytes that buy nothing.
 
 **Step 9. Do the same pass inside the card documents.** The shell's head is not the card's head. A card that ships its own document has its own `<img>` tags and its own weight, and the shell gate never sees them. Each card's document is inventoried separately and its images are in the same inventory file with the card's slug beside them.
 
@@ -206,6 +211,7 @@ Three things follow, and they are why this example is worth more than a tidy one
 ## 8. Provenance
 
 - **Reels:** `Dg9t5OMBvCZ` (24 Dec 2026, 35.3 s, 1080x1920, @a__gaoba) and `Dg0YG3UjKtf` (24 Dec 2026, 38.8 s, 1080x1920, @misarahamed.webdeveloper). Both watched on 24 Dec 2026: audio transcribed at 16 kHz mono, four frames read per reel.
+- **Creators, added 24 Dec 2026:** ES-2, Miguel Ángel Durán (midu), "Lazy Loading de imágenes en HTML sin escribir JavaScript", 25 Jul 2021, https://midu.dev/lazy-loading-imagenes-html/ - the native attribute, no library. ZH-1, Zhang Xinxu, "Loading Lazy懒加载终于可以用在音视频上啦", 8 Dec 2026, https://www.zhangxinxu.com/wordpress/2026/12/loading-lazy-video-audio/ - lazy on video and audio, its behaviour against `preload` and `autoplay`, and never on the LCP element. Both read at the source by the researching lane; the batch record is `intake/batches/03-spanish-portuguese.md` and `06-chinese-japanese-korean.md`.
 - **Transcript status:** machine transcription of the audio track, both Gulf Arabic. The quoted lines above were checked against the burned-in captions in the frames before being used. The two lines this file rests on appear in both the audio and the on-screen text, so the quote does not depend on the transcription being right.
 - **What is mine:** the eight enumerated violations, the thresholds (2x, 390px, the 4 KB and 2 KB inline limits), the thirteen steps, the gate design and its two pins, the four red injections, the check, the table of measurements, and the reading that the two reels' image items are complements rather than duplicates. None of that is his sentence.
 - **What is his:** the direction, in the three lines quoted in section 2, and the 77-to-99 report which is his measurement of his client's site and not ours.
