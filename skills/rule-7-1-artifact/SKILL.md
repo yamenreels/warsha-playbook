@@ -160,6 +160,8 @@ A report is one artifact; a working feature is another. When a lane says a page 
 4. **Press save twice quickly.** It must save once. This is the double-submit class, and it is the one a static site gets wrong most often because the second press is a second request.
 5. **Cut the network and save.** It must say it did not save. This is the test that matters most for an offline-capable site, because a site that quietly drops a save is worse than one that refuses it.
 
+**And one that belongs beside the fifth:** after a failed save the page must still hold what the person typed. A save that fails and clears the form is the worst of both - the person loses the work and is told it did not save - so the check is: cut the network, press save, confirm the message, then confirm the field still contains the text.
+
 Run them against the preview URL before accepting any "done", and put the five results in the report as five lines. A lane that reports "done" without them has reported the first half of 7.1 and skipped the half the person actually cares about.
 
 ## 5. The failure it prevents
