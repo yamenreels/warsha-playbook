@@ -40,7 +40,7 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 2.2 | Security headers are set, and tightened | `site` | not written |
 | 2.3 | Look for exposed files and secrets in git history, and rotate what you find | `site` | not written |
 | 2.4 | Unused packages and stale dependencies are attack surface | `site` | not written |
-| 2.5 | Treat every string a user can influence as a payload, and test it on a local copy, never production | `site` | `intake/batch-ledger.md (2.5)` |
+| 2.5 | Treat every string a user can influence as a payload, and test it on a local copy, never production | `site` | `skills/rule-2-5-strings-as-payloads/SKILL.md` |
 | 3.1 | Deletion is blocked at the tool, not by asking nicely | `server` | not written |
 | 3.2 | Every migration runs in a transaction | `server` | not written |
 | 3.3 | The agent that writes queries gets a read-only user | `server` | not written |
@@ -79,9 +79,9 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 7.13 | Plan first, test first | `both` | not written |
 | 7.14 | Apply a technique in the session you read it | `agents` | `intake/rule-7-14-apply-in-session.md` |
 | 7.15 | State the practice, not the tool | `agents` | `intake/rule-7-15-concept-not-tool.md` |
-| 7.16 | A plan is read and corrected before the first file is touched | `agents` | `intake/rule-7-16-plan-read-before-first-edit.md` |
-| 7.17 | Every tool gets the least permission the task needs | `agents` | `intake/rule-7-17-least-privilege-tools.md` |
-| 7.18 | The diff is read before it is accepted, and the reader can explain it | `agents` | `intake/rule-7-18-read-the-diff.md` |
+| 7.16 | A plan is read and corrected before the first file is touched | `agents` | `skills/rule-7-16-plan-read/SKILL.md` |
+| 7.17 | Every tool gets the least permission the task needs | `agents` | `skills/rule-7-17-least-privilege-tools/SKILL.md` |
+| 7.18 | The diff is read before it is accepted, and the reader can explain it | `agents` | `skills/rule-7-18-read-the-diff/SKILL.md` |
 | 7.19 | The last thirty per cent is work, so plan for it | `agents` | `intake/rule-7-19-last-thirty-percent.md` |
 | 7.20 | Never hold private data, untrusted content and an outbound channel at once without a gate | `agents` | `skills/rule-7-20-lethal-trifecta/SKILL.md` |
 | 7.21 | Fail fast, print the error, log to a file; a hang is worse than a crash | `agents` | `intake/rule-7-21-fail-fast-and-log.md` |
@@ -203,6 +203,9 @@ Rules that arrive from research rather than from a reel land the same way as a r
 - 24 Dec 2026 - reel `DhTOFHIIDV8` (87 s, الحسن الشريف, item 1 of a ten-part series) read: one new held rule, H14, race conditions, triggered by the first endpoint that writes a limited resource. The series' item 2, a list page sending 501 queries, is already H10 and should arrive as a credit. Entry count 72 to 73.
 - 24 Dec 2026 - creators research intake: 36 items across 17 languages. 19 new numbered rules (2.5, 5.9 to 5.12, 7.14 to 7.23, 14.1 to 14.4), 2 new held (H12, H13), 7 rules amended (5.3, 5.5, 5.6, 5.7, 5.8, 7.1, 7.17), 11 duplicates collapsed, 2 languages carried nothing. Entry count 51 to 72. Ledger: `intake/batch-ledger.md`.
 - 24 Dec 2026 - the playbook split: this index, one skill per rule, `template/SKILL.md` as the shape. Three rules written in full (5.5, 7.1, 6.4); the rest indexed and not written. The merged file is kept as `archive/playbook-merged-2026-12-24.md`, as the archive and not the source.
+
+- 24 Dec 2026 - skill batch 2 written in full: 7.17 (least privilege per tool, 5,071), 7.18 (the diff is read, 5,017), 7.16 (the plan is read before the first edit, 5,191), 2.5 (every string is a payload, 5,050). All four came out short on the first pass - 3,465 / 3,240 / 3,262 / 3,125 - and each was extended by adding the cases the first draft left out rather than by restating: the six scope classes with what a mistake costs in each, the reviewer's five-minute walkthrough, the five encoding contexts, and the plan-question forms. Two of the four carry a gap of our own in their worked example rather than a clean pass: 7.18 records that no diff in this repository has been read by a second party (the reader reads reports), and 7.16 records that no plan file exists for tonight's work, only the owner's order and its corrections in messages.
+- 24 Dec 2026 - 7.17 carries the owner's decision on the harvest lane's browser profile rather than a finding: harvesting runs on a profile with no saved logins, and if Instagram refuses without a session the answer is a dedicated account rather than his identity. The reason is in the file: the strongest form of least privilege is not a narrow scope but no tool, and a login is a tool.
 
 ## Provenance
 
