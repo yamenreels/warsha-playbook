@@ -11,6 +11,7 @@ guides/                         procedures that enter before the work, with an a
 template/SKILL.md               the shape every rule skill is written to
 intake/                         rules that have arrived and are not yet skills, and the decision record
 archive/                        the merged playbook as it stood before the split
+verification/                   measurements of our own site, kept as the artifacts rules cite
 ```
 
 ## Why it is split this way
