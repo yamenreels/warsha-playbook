@@ -7,6 +7,7 @@ This repository is the shared copy. A lane reads `index/SKILL.md`, finds the rul
 ```
 index/SKILL.md                  the map: every rule, one line, and where its skill lives
 skills/rule-<n>-<n>-<slug>/     one directory per rule, each a real skill with a SKILL.md
+guides/                         procedures that enter before the work, with an acceptance check
 template/SKILL.md               the shape every rule skill is written to
 intake/                         rules that have arrived and are not yet skills, and the decision record
 archive/                        the merged playbook as it stood before the split
@@ -54,8 +55,12 @@ The pipeline is in `index/SKILL.md`, section 12 of the playbook: get the media, 
 
 A reel that teaches nothing does not get a skill, a summary or a paraphrase. It gets one line in the playbook's section 10 and the repository does not grow.
 
+## Guides are not rules
+
+`guides/` holds the procedures that enter before the work rather than after something breaks. A guide has no single failing check, so it does not gate a release; it fires when the job it describes comes up, and its acceptance check is what keeps it from being a guess. Two exist: `guides/security-checklist.md`, the twelve pieces for the day a card gets a login, and `guides/two-builders.md`, eight differences between a build that held and one that collapsed, written as a sequence a lane follows.
+
 ## Status
 
-Three rule skills are written in full, chosen to prove the shape across the range: 5.5 (mechanical, site), 7.1 (behaviour, agents), 6.4 (judgment, with a price boundary). The other rules are indexed and not yet written.
+Three rule skills are written in full, chosen to prove the shape across the range: 5.5 (mechanical, site), 7.1 (behaviour, agents), 6.4 (judgment, with a price boundary). The other rules are indexed and not yet written. Two guides are written; they are procedures, not rule skills, and the 5,000-word floor does not apply to them.
 
 Nothing in this repository is a plan. Every file in `skills/` is either written and checked against its own template, or listed as not written.
