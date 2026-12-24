@@ -60,19 +60,23 @@ The two lists overlap on one item and are otherwise different, which is worth kn
 
 **The check.** Read the first line of the screen aloud. If it greets someone instead of stating what the screen shows, it is filler. Then check the numbers: does the page say what period they cover, and do the digits line up down the column.
 
+**A pass that has nothing to bite on is recorded as not applicable, never as a pass.** A page with no numbers on it - a marketing homepage, a landing page, an about page - cannot fail this pass and does not pass it either. Write `n/a (no numbers on the page)` in the record. The distinction matters because the audit is applied to pages that are not dashboards (our own homepage among them), and a column of five ticks where one of them was vacuous is a review that claims more than it checked. The four passes that do bite on a page without numbers are the gradient, the coloured icon boxes, the equal-card row and the shadow, and they are the four to run there.
+
 ## The order, and why
 
 1 and 2 first, because they are removals and they make the screen quieter before anything is added. 3 next, because hierarchy is a decision about what the page is for, and it changes the layout. 4 after 3, because the shadow decision depends on which elements are now primary. 5 last, because the copy and the number formatting are the parts that survive a layout change.
 
 ## The acceptance check
 
-A screen is through the audit when all five answer yes, each with the observation that proves it:
+A screen is through the audit when all five answer yes, each with the observation that proves it, and a pass with nothing to bite on is recorded as `n/a` with the reason rather than as a yes:
 
 1. At most one gradient, and it does work (or none).
 2. Every colour on the screen has a meaning that can be stated in one sentence.
 3. The numbers are not all the same size, and the largest one is the page's subject.
 4. Shadows appear only on things that float above the page.
 5. The first line states the screen and its period, and the numbers line up.
+
+On a page with no numbers - our homepage, an about page, a landing page - passes 3 and 5 are `n/a`, and the record says so in those words. A tick beside a pass that had nothing to check is the one way this audit can lie, which is why the record has three states rather than two: yes, no, and not applicable with its reason.
 
 Two of the five are worth running on the screens we already ship, because they are the ones a static app can fail: the shadow count (4) and the equal-size check (3). Both are DOM queries and both take a minute.
 
