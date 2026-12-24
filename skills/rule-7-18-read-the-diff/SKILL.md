@@ -8,7 +8,7 @@ primary-agent-roles: [task_agent]
 
 **Scope:** [agents]
 **Door:** instruction (two external sources, 24 Dec 2026), with a gap of our own named in section 7
-**Status:** proven as a practice by two independent sources; in this repository it is **not** satisfied today, and section 7 says why
+**Status:** proven as a practice by two independent sources; in this repository it is **not** satisfied today - the only reader is the author, and section 7 says so in those words
 
 This file is the rule, not a summary of it. Everything a lane needs to execute the rule and to prove it executed it is here. If something is missing, the file says so in the section where it is missing rather than leaving the gap silent.
 
@@ -181,6 +181,16 @@ Most of the reviews in this repository are done by an agent, and three things ma
 ### The one sentence a lane keeps from this rule
 
 If a lane remembers nothing else: **the tests are the case list, the read is the change.** A green suite says the cases somebody thought of still pass; a read says whether the change is the one that was intended. The two instruments answer different questions, and a repository that has only the first is a repository that finds its defects in production, one customer at a time.
+### The reader who is the author, and the honest way to say it
+
+A lane that works alone has no second reader, and the rule has to say so rather than invent one. What such a lane can do is real and it is worth naming precisely, because it is easy to overclaim.
+
+- **The read is real; the independence is not.** Reading your own diff hunk by hunk with the seven questions finds the swallowed catch, the widened type and the deleted guard, because those are properties of the code and not of who wrote it. What it does not find is the thing you did not think of, which is exactly what a second reader brings.
+- **The note is the artifact either way.** A note in the "this does X because Y" form, written from the diff, proves the diff was read. It does not prove a second party read it, and the record says which: `reader: author (no second reader available)`.
+- **The honest record is the point.** A file that says "every commit has a reader" when the reader is the author is the failure 7.1 exists for: a claim whose artifact does not support it. The status line at the top of this file says the rule is not satisfied in this repository, and that sentence stays until a second party reads a diff.
+- **Commit in units of one intent, and if a change cannot be split, say why in the commit message.** "This touches the index and three skills because they are one change to the map" is an honest commit; the same commit with a message about one skill is a commit that will be read as three.
+- **A second reader is worth arranging when the change is load-bearing.** The cost is one message to the person who owns the task, asking for a note on one commit. The substitute for a second reader is not a better self-read; it is asking.
+
 ## 8. Provenance
 
 - **Sources:** Faisal Al Anqoudi, "دليل Cursor AI العملي", updated 4 Oct 2026, https://anqoudi.com/ar/guides/cursor-ai-guide (batch `01-arabic.md`, AR-7); Addy Osmani, "Treat AI-Generated Code as a Draft", 25 Nov 2025, https://addyosmani.com/blog/treat-ai-generated-code-as-a-draft/ (batch `02-english.md`, EN-1). Both read at the source on 24 Dec 2026.
