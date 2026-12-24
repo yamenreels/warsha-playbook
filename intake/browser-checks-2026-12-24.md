@@ -225,6 +225,8 @@ tools cloud_browser execute-js --lease-id=$L --tab-id=$T --script-stdin < measur
 
 ### Numbers (phone viewport, after load)
 
+Every count below is one URL. No row is a site-wide figure, and none of them may be quoted as "on every page": the homepage is 1,565 and the two about pages are 5,865, which is a property of what each page renders, not of the site.
+
 | Page | Elements | All nodes (incl. text) | Max depth | Largest parent (element children) | Largest parent (childNodes) |
 |---|---|---|---|---|---|
 | `/en/` | **1,565** | 2,826 | 11 | **625** — `html>body>div#shell-sheet` | 631 — same element |
