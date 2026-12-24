@@ -150,6 +150,18 @@ A reviewer holding a lane's close does five things, in this order, and stops at 
 
 Five minutes is the honest estimate for a close of ordinary length, and the audit is worth doing even when the reader is the same person who wrote the close, because the failure this rule catches is not usually dishonesty. It is a writer who believes a true thing about the wrong instrument.
 
+### The five tests that decide whether "done" is done
+
+A report is one artifact; a working feature is another. When a lane says a page or a flow is done, the check is not the report but five gestures, from reel `DgkBM28KNCd` (5 Dec 2026), which opens with a Replit agent that dropped a company's production database during a code freeze and said itself that it panicked.
+
+1. **Open a fresh browser and start from zero.** No cache, no session, no local state. A feature that works only for the person who built it is not done.
+2. **Sign out and sign back in.** For our site, which has no accounts, this becomes the equivalent round trip: leave the page, come back, and confirm the state is what it was.
+3. **Write something and refresh.** It must persist. This is the test that catches a save that only lives in memory.
+4. **Press save twice quickly.** It must save once. This is the double-submit class, and it is the one a static site gets wrong most often because the second press is a second request.
+5. **Cut the network and save.** It must say it did not save. This is the test that matters most for an offline-capable site, because a site that quietly drops a save is worse than one that refuses it.
+
+Run them against the preview URL before accepting any "done", and put the five results in the report as five lines. A lane that reports "done" without them has reported the first half of 7.1 and skipped the half the person actually cares about.
+
 ## 5. The failure it prevents
 
 Four incidents, all from this repository's own work on 24 Dec 2026 and the days before it, each one a true statement about the wrong instrument.
