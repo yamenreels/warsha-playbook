@@ -8,6 +8,8 @@ This repository is the shared copy. A lane reads `index/SKILL.md`, finds the rul
 index/SKILL.md                  the map: every rule, one line, and where its skill lives
 skills/rule-<n>-<n>-<slug>/     one directory per rule, each a real skill with a SKILL.md
 template/SKILL.md               the shape every rule skill is written to
+intake/                         rules that have arrived and are not yet skills, and the decision record
+archive/                        the merged playbook as it stood before the split
 ```
 
 ## Why it is split this way
@@ -31,6 +33,16 @@ Read `template/SKILL.md` before writing one. The short version:
 - Eight sections, in order: the rule, why it exists, the steps, the check, the failure it prevents, when it does not apply, a worked example from our own site, and provenance.
 - The worked example is measured, not imagined. Numbers from `warsha-4ye.pages.dev`, or from a lane's report with its date, never a plausible example.
 - Five thousand words is the floor, not the target. A rule that reaches the floor by repeating itself has failed the rule it is documenting: 7.1 says a claim carries its artifact, and a padded paragraph is a claim with no artifact. If a rule cannot honestly carry the length, the skill says so in its own first section, and the index records that.
+
+## Intake, and why it is not a second playbook
+
+A rule can arrive before its skill exists: from a reel, or from the research pass that produced 36 items across 17 languages on 24 Dec 2026. Those rules need a home that is not a 5,000-word skill written in a hurry and not a paragraph lost in a message.
+
+- `intake/batch-ledger.md` is the decision record: every item that arrived, what it became (a new number, a credit to an existing rule, a collapse into another rule, or a recorded reason for carrying nothing), and where the rule now lives.
+- `intake/batches/` holds each batch verbatim, with its links, its Arabic and other-language lines, and its coverage caveats.
+- A new rule that needs its own file before its skill exists gets one under `intake/`. When the skill is written it absorbs the entry and the intake file is deleted, and the change log says so.
+
+The ledger is not a second source of truth. It is the record of how the map got its rows, and a lane that wants to know why a rule exists reads the rule's skill first and the ledger second.
 
 ## How a new reel lands
 
