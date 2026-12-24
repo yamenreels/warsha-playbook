@@ -1,0 +1,47 @@
+# Harvest: the last batch, and one more reel
+
+**Received** 24 Dec 2026: batch 4 (`ihsanalapsi.dev`, `abu.3mmar_`, `3bdullah.alsayeed`), kept verbatim as `intake/batches/harvest-04-final.md`, and reel `DhTOTemtzNP` watched the same evening.
+
+**What it produced:** 1 new numbered rule (7.27), 6 amendments, 1 duplicate joined to five rules' provenance, 1 reel that adds nothing new and is recorded as a credit, and the two measured numbers that this pass finally put on our own site.
+
+## New rule
+
+**7.27 - The question must not contain the answer you expect.** [agents] From item 19, reel `DhSyeL2hkHF` (23 Dec 2026). The story is Clever Hans: a horse that appeared to do arithmetic, tapping five times for 3 + 2, and whose answers fell apart the moment the person asking could not see the card. He was not calculating; he was reading the small movement of a head at the right count. The turn to us: state your opinion inside the question and the answer agrees with you, even when you are wrong. Check: the prompt as sent is in the record and carries no verdict, no "right?" and no candidate answer; where the lane has a view, the view is written after the answer and not inside the question; a question that names a conclusion is rewritten before it is sent. **The harvest's own note, which I am keeping because it is the honest part:** this is the cheapest rule in the whole harvest and the one most likely to be broken by every lane we run, including the lane that wrote it, because its own briefs carried the shape of the answer.
+
+## The amendments
+
+- **7.1** (a claim carries its artifact) gained the question its check should ask, from item 20, reel `DhRIBZkBYWf` (22 Dec 2026): not "are you sure" but "how did you know". The reel's incident is September 1983, a duty officer told five missiles were confirmed inbound, who asked himself who starts a war with five when he has a thousand, called it a false alarm and waited twenty-three minutes. Sunlight on high cloud had been read as launches. The system was confident and wrong. So: any answer confident enough to change an action states its basis, and a basis that turns out to be a plausible story rather than a source is a failed artifact.
+- **5.1** (a backup on the same machine is not a backup) gained the half it never had: the restore. Item 23 is the same reel the rule came from, and it says the thing the rule was missing, «باك اب عمرك ما رجعته يبقى مش باك اب» - a backup you never restored is not a backup. It also gains **today's incident as its worked example, because it is ours**: this playbook lived in one directory that did not survive a restart, and it was recovered from a transcript rather than from a backup. Same failure, a repository instead of a database, and the copy that survived is the copy that was re-made from a record. Check: a restore has been performed and its date recorded; the offsite copy sits on a different provider from the machine; the job fails loudly rather than silently; the retention count is written down.
+- **6.4** (audit before you pay) gained a second free instrument on the security side, from item 22 (`Dg9Wb-fozcz`, 15 Dec 2026): a free skill that turns the coding agent into a security auditor, run against a deliberately vulnerable booking app, eight issues in under five minutes. **With the caveat the harvest gave and I am keeping: eight issues in five minutes is his test on a deliberately broken app, not evidence of what it finds on a real site, so the rule does not carry that number as ours.** What 6.4 does carry is that the report is kept with its date, the tool's name and version, and the findings quoted in the tool's own order.
+- **7.11** (read the repo before installing) gained the same item, since the auditor is installed before it is trusted.
+- **7.5** (a skill is a guide loaded on demand) gained the AI-writing-tells method, from item 21 (`DhPMvKhTijA`, 22 Dec 2026): send the draft through the encyclopaedia's own page on the signs of machine-written text, then turn that list plus our own voice into a skill every draft passes through. The tells list has a source and a date rather than being the model's opinion of itself. **Caveat kept: the reel's claim that this makes writing undetectable is not repeated here. The check is that the tells are absent from our drafts, not that a detector passes them.**
+- **1.1, 1.2, 1.3, 1.4 and 1.5** all gained a second source: item 24, reel `DhVJ4CBkXj4` (3 Nov 2026), which states the five rules in the same order with the same fallback to English. A reel independently stating five of our rules in sequence is evidence the rules are not one person's phrasing, so it joins their provenance rather than becoming a sixth rule. Its own closing check is worth noting because it is 1.1's check from the other side: change the language and the code changes zero lines.
+
+## The reel that adds nothing new
+
+**`DhTOTemtzNP`, 51.8 s, 720x1280, from اسكندر طاهر / ذكاء اصطناعي (id 6566256081).** Watched on 24 Dec 2026: audio transcribed at 16 kHz mono, two of ten frames read. It names eight keys to surviving thousands of users: load balancer, CDN, cache, index, replicas, rate limiting, queue, circuit breaker. All eight are already in **H8** (scaling, fifteen ways, from reel `Dg7g0FoAYW_`), which lists those eight and seven more. So the outcome is a credit and not a new rule.
+
+**What H8 gains:** the ordering, which it did not have. His sequence follows the load path and says where the pressure actually lands: the load balancer spreads the requests, the CDN moves the images close, the cache answers the repeat, and then «الضغط الحقيقي يوصل قاعدة البيانات» - the real pressure reaches the database, where the index decides whether a lookup is a moment or a row-by-row scan, the replica keeps the site up when one server falls, the rate limit stops one caller flooding it, the queue takes the heavy work off the waiting user, and the circuit breaker cuts a dead service before it takes the rest down. That order is the useful part of the reel, and it goes into H8 as the order to reach for them in.
+
+The reel's own framing, «بناء تطبيق شيء ونظام يستحمل الآلاف شيء ثاني» - building an app is one thing, a system that survives thousands is another - is a claim and not a rule. It ends in comment bait: write the word for it in the comments and the concepts arrive by DM.
+
+## The two measured numbers, written into the rules they belong to
+
+Both were taken by the harvest lane against the live site on 24 Dec 2026, and both are now in `intake/harvest-misarahamed.md` where 2.2 and 14.6 live:
+
+- **2.2's first real number:** Mozilla HTTP Observatory, `warsha-4ye.pages.dev`, scanned 24 Dec 2026 18:59 +03: **grade C+, score 60/100, 10 of 12 tests passed.** The two failures are twenty points each: a CSP implemented unsafely (`'unsafe-inline'` or `data:` in `script-src`, over-broad `object-src` and `script-src`) and `X-Frame-Options` not implemented. Subresource Integrity not implemented, unscored. Everything else passed, including HSTS preloaded and Referrer-Policy. So the site can be framed by anyone today, and the CSP we send is the decorative one the index already recorded. The fix lines are `frame-ancestors 'self'` and `object-src 'none'` in the CSP - **`'self'` and not the `'none'` the scan recommends, because our framed cards put `/apps/<slug>/` in an iframe on `/<lang>/<slug>/`, same-origin, and `'none'` would block our own pages** - and the re-scan after the release is the external proof the release owes.
+- **14.6's result on our own homepage:** one of the five tells fails. There is no background gradient anywhere (computed `background-image` empty on body, header, sections and main); 64 headings, none with an emoji; the hero is "Apps that run on your device" with a line about what the visitor does and where their files stay; the title is the site's own name and the favicon is `/favicon.svg`. The one that fails is the three-card row: every group on the page is a section with exactly three children, five of them down the page. It is the only structural tell of the five, and the cheap fix is to vary the group sizes rather than shaving anything. The Arabic side has not had its own pass yet.
+
+## The accounts, as the harvest judged them
+
+- **@misarahamed.webdeveloper** is the only one still worth a standing subscription: twelve of twelve reels carried something, and nothing is being sold.
+- **ihsanalapsi.dev** has moved to AI video and motion; the SEO reel he sent earlier is now the exception rather than the rule.
+- **abu.3mmar_** is half affiliate content and several posts are ads; two of twelve carried a practice.
+- **a_gaoba** is half system-design ladders and half real material; worth watching, not worth a standing subscription on this batch.
+- **3bdullah.alsayeed** is mostly server-side and already held, and its grid is the newest of the five.
+
+That is the whole harvest: 5 accounts, 72 recent posts surveyed, 24 reels watched as audio plus frames across four batches. The standing-subscription decision is the owner's, not this file's.
+
+## Nothing carried from this batch beyond the above
+
+Item 22's security auditor and item 21's tells method are amendments rather than rules, and the rest of the thirty posts are accounted for by category in the batch file: motion demos, tool reviews, and the twelve newer 3bdullah posts whose subjects are already held (circuit breaker, domain-driven design, biometrics, Apple Pay, the six systems behind a pay button, canary and blue-green, force logout, Docker, Stripe).
