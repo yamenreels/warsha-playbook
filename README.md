@@ -61,6 +61,6 @@ A reel that teaches nothing does not get a skill, a summary or a paraphrase. It 
 
 ## Status
 
-Three rule skills are written in full, chosen to prove the shape across the range: 5.5 (mechanical, site), 7.1 (behaviour, agents), 6.4 (judgment, with a price boundary). The other rules are indexed and not yet written. Two guides are written; they are procedures, not rule skills, and the 5,000-word floor does not apply to them.
+Three rule skills are written in full, chosen to prove the shape across the range: 5.5 (mechanical, site), 7.1 (behaviour, agents), 6.4 (judgment, with a price boundary). Batch 1 of the remaining port added five more: 7.20, 5.12, 7.22, 7.24 and 14.5. The other rules are indexed and not yet written. Three guides are written (`security-checklist.md`, `two-builders.md`, `dashboard-audit.md`); they are procedures, not rule skills, and the 5,000-word floor does not apply to them.
 
 Nothing in this repository is a plan. Every file in `skills/` is either written and checked against its own template, or listed as not written.
