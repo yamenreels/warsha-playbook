@@ -58,7 +58,7 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 5.9 | A script that decides what to load is inline in the head, tiny, and measured | `site` | `intake/batch-ledger.md (5.9)` |
 | 5.10 | The DOM has a budget: 1,500 nodes, depth 32, no parent over 60 children | `site` | `intake/batch-ledger.md (5.10)` |
 | 5.11 | Nothing on the main thread runs over 50 ms, and a late-painting interaction fails the page | `site` | `intake/batch-ledger.md (5.11)` |
-| 5.12 | A performance budget is a number that fails the build | `site` | `intake/batch-ledger.md (5.12)` |
+| 5.12 | A performance budget is a number that fails the build | `site` | `skills/rule-5-12-performance-budget/SKILL.md` |
 | 6.1 | GEO is the same job as SEO with a different reader, and the reader is a model | `site` | not written |
 | 6.2 | Write the page so an answer engine can quote it | `site` | not written |
 | 6.3 | Track before you rewrite, and do not buy a tracker until the free check says you need one | `site` | not written |
@@ -83,11 +83,11 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 7.17 | Every tool gets the least permission the task needs | `agents` | `intake/rule-7-17-least-privilege-tools.md` |
 | 7.18 | The diff is read before it is accepted, and the reader can explain it | `agents` | `intake/rule-7-18-read-the-diff.md` |
 | 7.19 | The last thirty per cent is work, so plan for it | `agents` | `intake/rule-7-19-last-thirty-percent.md` |
-| 7.20 | Never hold private data, untrusted content and an outbound channel at once without a gate | `agents` | `intake/rule-7-20-lethal-trifecta.md` |
+| 7.20 | Never hold private data, untrusted content and an outbound channel at once without a gate | `agents` | `skills/rule-7-20-lethal-trifecta/SKILL.md` |
 | 7.21 | Fail fast, print the error, log to a file; a hang is worse than a crash | `agents` | `intake/rule-7-21-fail-fast-and-log.md` |
-| 7.22 | Build a reference implementation of the target state, then port one file at a time | `agents` | `intake/batch-ledger.md (7.22)` |
+| 7.22 | Build a reference implementation of the target state, then port one file at a time | `agents` | `skills/rule-7-22-reference-implementation/SKILL.md` |
 | 7.23 | Put a coverage floor in place before an agent refactors | `agents` | `intake/batch-ledger.md (7.23)` |
-| 7.24 | Three failed attempts is a stop, and the state before the first edit is recoverable | `agents` | `intake/harvest-misarahamed.md (7.24)` |
+| 7.24 | Three failed attempts is a stop, and the state before the first edit is recoverable | `agents` | `skills/rule-7-24-three-attempts/SKILL.md` |
 | 7.25 | The agent reads the current documentation, not its memory of it | `agents` | `intake/harvest-a_gaoba.md (7.25)` |
 | 7.26 | The agent asks until it has enough context instead of choosing silently on a decision that belongs to the person | `agents` | `intake/harvest-a_gaoba.md (7.26)` |
 | 7.27 | The question must not contain the answer you expect | `agents` | `intake/harvest-final.md (7.27)` |
@@ -95,7 +95,7 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 14.2 | Font sizes in rem, borders and hairlines in px | `site` | `intake/batch-ledger.md (14.2)` |
 | 14.3 | Mobile-first means the base stylesheet is the small screen | `site` | `intake/batch-ledger.md (14.3)` |
 | 14.4 | An installable app needs HTTPS, a manifest, a service worker and a passing audit | `site` | `intake/batch-ledger.md (14.4)` |
-| 14.5 | A page is not done until its markup is semantic | `site` | `intake/harvest-misarahamed.md (14.5)` |
+| 14.5 | A page is not done until its markup is semantic | `site` | `skills/rule-14-5-markup-semantics/SKILL.md` |
 | 14.6 | The page must not look like the template it was built from | `site` | `intake/harvest-misarahamed.md (14.6)` |
 
 ## Held until the stack changes
@@ -129,6 +129,7 @@ A guide enters before the work and its acceptance check keeps it from being a gu
 | --- | --- | --- |
 | `guides/security-checklist.md` | The twelve pieces for the day a card gets a login, an account or a payment | the first card takes an account, a form writes to a server, or a payment is added |
 | `guides/two-builders.md` | Eight differences between a build that held and one that collapsed, as a sequence a lane follows | a build of more than a few files, a task going badly with no visible cause, or a brief for unattended work |
+| `guides/dashboard-audit.md` | Five passes over a product screen for the five signs it was generated rather than designed, each with its fix and its check | a card ships a screen with numbers on it, a dashboard is reviewed before a release, or a page looks AI-made and it is product UI rather than a marketing page |
 
 ## Amended by the harvest pass, 24 Dec 2026
 
@@ -196,6 +197,9 @@ Rules that arrive from research rather than from a reel land the same way as a r
 - 24 Dec 2026 - reel `DhTOTemtzNP` (51.8 s, اسكندر طاهر) read: eight scaling keys, all of them already in H8, which gains their order (load balancer, CDN, cache, index, replicas, rate limit, queue, circuit breaker). A credit, not a rule. Its closing line is comment bait and carries nothing.
 - 24 Dec 2026 - the two numbers this pass finally put on our own site, both measured by the harvest lane and written where they belong: 2.2 now carries the Observatory grade (C+, 60/100, two failures), and 14.6 now carries its result on our homepage (one of the five tells fails: five groups of exactly three children). Both are in `intake/harvest-misarahamed.md`, with the Arabic side still unscanned.
 - 24 Dec 2026 - correction from the site lane, carried into 2.2 and into `intake/harvest-misarahamed.md`: the framing header is `frame-ancestors 'self'`, not the `'none'` the scan recommends, because our framed cards put `/apps/<slug>/` in an iframe on `/<lang>/<slug>/` same-origin and `'none'` would block our own pages. The scan does not know our layout, and a later lane copies whatever the file says. 14.6 now states that its one measurement covers the English homepage only and that a lane names which side it measured.
+- 24 Dec 2026 - skill batch 1 written in full: 7.20 (lethal trifecta), 5.12 (the budget that fails the build), 7.22 (reference implementation then port per file), 7.24 (three attempts is a stop), 14.5 (markup semantics). All five carry the eight-section shape, a runnable check, a worked example from our own measurements, and an honest status line: 5.12 and 14.5 say "no artifact yet" because their gates have not been run, and 14.5's six queries are written and unrun. Word counts 5,177 (7.20) / 5,060 (5.12) / 5,015 (7.22) / 5,041 (7.24) / 5,035 (14.5), each checked against the template's self-check.
+- 24 Dec 2026 - reel `DgxaUq_oiJy` (84.3 s, حمزة الجيلاني) landed as `guides/dashboard-audit.md`, not as a rule. The owner labelled it «هاد سكيل»; it is a five-pass procedure over one screen (gradient, coloured icon boxes, four identical cards, shadow on everything, filler copy with unaligned numbers), each pass with its fix and its check. A rule was possible and a guide is right because the five are one order of operations, and 14.6 already owns the page's version of the same question.
+- 24 Dec 2026 - reel `DhVeYQlhRwd` (OSINT tools: GeoSpy/Raven, IntelBase, Doppler geolocation) is **not** a skill and not a rule. The owner's words were «مابدي ياها سكيل بدي الادوات بس» - he wanted the tools, and they were answered to him directly. The only rule it touches is 7.20, and 7.20 now names the shape in its own inventory: a tool that takes a photo and returns an address is an outbound channel pointed at a stranger.
 - 24 Dec 2026 - reel `DhTOFHIIDV8` (87 s, الحسن الشريف, item 1 of a ten-part series) read: one new held rule, H14, race conditions, triggered by the first endpoint that writes a limited resource. The series' item 2, a list page sending 501 queries, is already H10 and should arrive as a credit. Entry count 72 to 73.
 - 24 Dec 2026 - creators research intake: 36 items across 17 languages. 19 new numbered rules (2.5, 5.9 to 5.12, 7.14 to 7.23, 14.1 to 14.4), 2 new held (H12, H13), 7 rules amended (5.3, 5.5, 5.6, 5.7, 5.8, 7.1, 7.17), 11 duplicates collapsed, 2 languages carried nothing. Entry count 51 to 72. Ledger: `intake/batch-ledger.md`.
 - 24 Dec 2026 - the playbook split: this index, one skill per rule, `template/SKILL.md` as the shape. Three rules written in full (5.5, 7.1, 6.4); the rest indexed and not written. The merged file is kept as `archive/playbook-merged-2026-12-24.md`, as the archive and not the source.
