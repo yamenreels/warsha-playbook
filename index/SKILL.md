@@ -47,7 +47,7 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 3.4 | Anything that runs on production is measured with EXPLAIN ANALYZE first | `server` | not written |
 | 4.1 | A deploy is only zero-downtime if the old thing still works while the new thing starts | `site` | not written |
 | 4.2 | Backward-compatible before you cut over | `site` | not written |
-| 5.1 | A backup on the same machine is not a backup. 3-2-1 | `sitefortherepo,serverfordata` | not written |
+| 5.1 | A backup on the same machine is not a backup, and a backup you never restored is not a backup. 3-2-1 | `sitefortherepo,serverfordata` | not written |
 | 5.2 | Alerts that wake someone, not a dashboard nobody opens | `both` | not written |
 | 5.3 | Report p95, never the average | `both` | not written |
 | 5.4 | Break it before a user does | `siteforweight,serverforload` | not written |
@@ -63,6 +63,7 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 6.2 | Write the page so an answer engine can quote it | `site` | not written |
 | 6.3 | Track before you rewrite, and do not buy a tracker until the free check says you need one | `site` | not written |
 | 6.4 | Audit with a free, open-source tool before you buy a tracker or rewrite a page | `site` | `skills/rule-6-4-audit-before-paying/SKILL.md` |
+| 6.5 | Every page ships a share card that renders as a card, not a link | `site` | `intake/harvest-misarahamed.md (6.5)` |
 | 7.1 | A claim carries its artifact, not only the incident | `both` | `skills/rule-7-1-artifact/SKILL.md` |
 | 7.2 | The acceptance check is written before the lane runs | `agents` | not written |
 | 7.3 | Write the guide before you build the agent, and do not let the agent stand in for it | `agents` | not written |
@@ -86,10 +87,16 @@ One rule per line, one skill per rule. This file is the map. The rule's own skil
 | 7.21 | Fail fast, print the error, log to a file; a hang is worse than a crash | `agents` | `intake/rule-7-21-fail-fast-and-log.md` |
 | 7.22 | Build a reference implementation of the target state, then port one file at a time | `agents` | `intake/batch-ledger.md (7.22)` |
 | 7.23 | Put a coverage floor in place before an agent refactors | `agents` | `intake/batch-ledger.md (7.23)` |
+| 7.24 | Three failed attempts is a stop, and the state before the first edit is recoverable | `agents` | `intake/harvest-misarahamed.md (7.24)` |
+| 7.25 | The agent reads the current documentation, not its memory of it | `agents` | `intake/harvest-a_gaoba.md (7.25)` |
+| 7.26 | The agent asks until it has enough context instead of choosing silently on a decision that belongs to the person | `agents` | `intake/harvest-a_gaoba.md (7.26)` |
+| 7.27 | The question must not contain the answer you expect | `agents` | `intake/harvest-final.md (7.27)` |
 | 14.1 | Write tests, not too many, mostly integration | `site` | `intake/batch-ledger.md (14.1)` |
 | 14.2 | Font sizes in rem, borders and hairlines in px | `site` | `intake/batch-ledger.md (14.2)` |
 | 14.3 | Mobile-first means the base stylesheet is the small screen | `site` | `intake/batch-ledger.md (14.3)` |
 | 14.4 | An installable app needs HTTPS, a manifest, a service worker and a passing audit | `site` | `intake/batch-ledger.md (14.4)` |
+| 14.5 | A page is not done until its markup is semantic | `site` | `intake/harvest-misarahamed.md (14.5)` |
+| 14.6 | The page must not look like the template it was built from | `site` | `intake/harvest-misarahamed.md (14.6)` |
 
 ## Held until the stack changes
 
@@ -111,6 +118,24 @@ Each of these is real engineering from a reel, and none of it is something a sta
 | H12 | Prefer union types over enum in TypeScript | `server` | held: the first TypeScript in the tree |
 | H13 | Compose with children instead of drilling props | `server` | held: the first React component in the tree |
 | H14 | The check and the write are one statement, or the row is locked | `server` | `intake/rule-H14-race-conditions.md` |
+| H15 | An id in a request is not an authorization; the server checks the owner | `server` | `intake/harvest-misarahamed.md (H15)` |
+| H16 | The cheap risk check goes in front of the expensive one, and the decision is a route rather than a block | `server` | `intake/harvest-a_gaoba.md (H16)` |
+
+## The guides
+
+A guide enters before the work and its acceptance check keeps it from being a guess. It has no single failing check, so it does not gate a release: it fires when the job it describes comes up. These are the ones we hold, and the rule each item in them lands on.
+
+| Guide | What it is for | Fires when |
+| --- | --- | --- |
+| `guides/security-checklist.md` | The twelve pieces for the day a card gets a login, an account or a payment | the first card takes an account, a form writes to a server, or a payment is added |
+| `guides/two-builders.md` | Eight differences between a build that held and one that collapsed, as a sequence a lane follows | a build of more than a few files, a task going badly with no visible cause, or a brief for unattended work |
+
+## Amended by the harvest pass, 24 Dec 2026
+
+Ten rules gained material from twelve reels by @misarahamed.webdeveloper, all twelve watched. Record: `intake/harvest-misarahamed.md`.
+
+- **2.2** gained the measurement it never had: a Mozilla HTTP Observatory scan, free and with no account, a letter grade, and the header that closes framing, `X-Frame-Options: DENY` or `frame-ancestors 'self'` in the CSP. **Not `'none'`, which is what the scan recommends and what a lane will copy if this file does not say otherwise:** our framed cards put `/apps/<slug>/` in an iframe on `/<lang>/<slug>/`, same-origin, so `'none'` would block our own pages. The scan does not know our layout. His own site scored C with those two red; the grade moved after the fix. Check: scan the live URL, record the grade and its date, re-scan after the change and record that it moved. **Our own grade is in: C+, 60/100, 10 of 12, measured 24 Dec 2026 18:59 +03, recorded in item 4 below.**
+- **1.4** gained the markup that carries it, `lang` and `dir` on the element. **5.6** gained the zero-JS scroll effect. **5.8** gained three models measured on mobile, with the caveat that the numbers are the reel's and not ours. **6.1** and **6.2** gained the three tests for whether a model can see the page at all: `OAI-SearchBot` allowed in `robots.txt`, the words present in View Source, and the first visible line naming who, what and where. **7.16** gained three causes before code, **7.18** gained the closing critique and the point that a model's own good score is not the review, **7.21** gained the whole error with file and line, and **7.1** gained the instrument and the read-back.
 
 ## Amended by the research pass, 24 Dec 2026
 
@@ -131,7 +156,7 @@ Seven rules gained material rather than a new number, because the new source sai
 1. The root serves an Arabic document to everyone while the hreflang says the default is English (rule 1.2).
 2. The two homepages list different apps (rule 1.3).
 3. Strings ship with their punctuation and the key sets are unchecked (rule 1.1).
-4. The CSP we serve is mostly decorative: `script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:` (rule 2.2). 212 of the 251 remaining inline blocks are piskel alone, so dropping `'unsafe-inline'` is a decision about one app: refactor it, path-except it, or quarantine it, each to be costed before it becomes his question.
+4. The CSP we serve is mostly decorative: `script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:` (rule 2.2). 212 of the 251 remaining inline blocks are piskel alone, so dropping `'unsafe-inline'` is a decision about one app: refactor it, path-except it, or quarantine it, each to be costed before it becomes his question. **Measured 24 Dec 2026 18:59 +03, Mozilla HTTP Observatory on the live host: C+, 60 of 100, 10 of 12 tests passed.** The two failures are twenty points each, a CSP implemented unsafely and `X-Frame-Options` not implemented, so the site can be framed by anyone today. The two lines that close the second one are `frame-ancestors 'self'` and `object-src 'none'`, and the re-scan after the release is the external proof the release owes. **`'self'` and not `'none'`:** our framed cards put `/apps/<slug>/` in an iframe on `/<lang>/<slug>/`, same-origin, so `'none'` would block our own pages. The scan recommends `'none'` because it cannot see our layout.
 
 **Reels that did not become rules, and why.** `DfrlPEUDy0Z` (13 Nov 2026) is growth, not site quality. `DgNE5uvDJR0` (26 Nov 2026) is animation tooling, and its security note is already 2.1. `DgSm1E7BxvK` (28 Nov 2026) is tooling, same note. `DexhW0bid8A` (24 Dec 2026) is an advertisement for a 129-page paid book with no method in it; its premise is 6.1's premise and its one practice, a file that checks the code step by step and changes nothing without permission, is 7.7's, credited there. An offer with numbers attached can still carry nothing a lane can act on, and the test is whether a rule can be written from it that carries a check of its own.
 
@@ -165,6 +190,12 @@ Rules that arrive from research rather than from a reel land the same way as a r
 - 24 Dec 2026 - `DexhW0bid8A` read and rejected as an advertisement: 0 rules, its one practice credited to 7.7.
 - 24 Dec 2026 - `Df_gpmQDMZq` read: rule 6.4 added (a free audit before a paid tracker), its tool identified from the reel's own frame rather than its words.
 - 24 Dec 2026 - `Dg9t5OMBvCZ` and `Dg0YG3UjKtf` read, both on speed: rules 5.5 to 5.8 added and H10, H11 held. The two reels' image items were complements, not duplicates.
+- 24 Dec 2026 - harvest intake, @misarahamed.webdeveloper, 12 reels all watched: 4 new numbered rules (6.5 share card, 14.5 markup semantics, 14.6 the template look, 7.24 three attempts is a stop), 1 new held (H15, IDOR, renumbered from the harvest's H14 which was taken), 10 rules amended. Entry count 73 to 78.
+- 24 Dec 2026 - harvest intake, @a_gaoba, 24 posts surveyed and 6 watched: 2 new numbered rules (7.25 current documentation, 7.26 ask until you have context), 1 new held (H16, the cheap risk check before the expensive one), 11 rules amended, and 2 new guides (`guides/security-checklist.md`, `guides/two-builders.md`). Entry count 78 to 81.
+- 24 Dec 2026 - harvest intake, batch 4 (@ihsanalapsi.dev, @abu.3mmar_, @3bdullah.alsayeed, 30 posts surveyed, 6 watched): 1 new numbered rule (7.27 the question must not contain the answer), 6 rules amended (7.1, 5.1, 6.4, 7.11, 7.5, and 1.1 to 1.5 which all gain a second source), 1 duplicate recorded as a credit. Entry count 81 to 82. Record: `intake/harvest-final.md`.
+- 24 Dec 2026 - reel `DhTOTemtzNP` (51.8 s, اسكندر طاهر) read: eight scaling keys, all of them already in H8, which gains their order (load balancer, CDN, cache, index, replicas, rate limit, queue, circuit breaker). A credit, not a rule. Its closing line is comment bait and carries nothing.
+- 24 Dec 2026 - the two numbers this pass finally put on our own site, both measured by the harvest lane and written where they belong: 2.2 now carries the Observatory grade (C+, 60/100, two failures), and 14.6 now carries its result on our homepage (one of the five tells fails: five groups of exactly three children). Both are in `intake/harvest-misarahamed.md`, with the Arabic side still unscanned.
+- 24 Dec 2026 - correction from the site lane, carried into 2.2 and into `intake/harvest-misarahamed.md`: the framing header is `frame-ancestors 'self'`, not the `'none'` the scan recommends, because our framed cards put `/apps/<slug>/` in an iframe on `/<lang>/<slug>/` same-origin and `'none'` would block our own pages. The scan does not know our layout, and a later lane copies whatever the file says. 14.6 now states that its one measurement covers the English homepage only and that a lane names which side it measured.
 - 24 Dec 2026 - reel `DhTOFHIIDV8` (87 s, الحسن الشريف, item 1 of a ten-part series) read: one new held rule, H14, race conditions, triggered by the first endpoint that writes a limited resource. The series' item 2, a list page sending 501 queries, is already H10 and should arrive as a credit. Entry count 72 to 73.
 - 24 Dec 2026 - creators research intake: 36 items across 17 languages. 19 new numbered rules (2.5, 5.9 to 5.12, 7.14 to 7.23, 14.1 to 14.4), 2 new held (H12, H13), 7 rules amended (5.3, 5.5, 5.6, 5.7, 5.8, 7.1, 7.17), 11 duplicates collapsed, 2 languages carried nothing. Entry count 51 to 72. Ledger: `intake/batch-ledger.md`.
 - 24 Dec 2026 - the playbook split: this index, one skill per rule, `template/SKILL.md` as the shape. Three rules written in full (5.5, 7.1, 6.4); the rest indexed and not written. The merged file is kept as `archive/playbook-merged-2026-12-24.md`, as the archive and not the source.
