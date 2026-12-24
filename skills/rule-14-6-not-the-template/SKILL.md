@@ -28,6 +28,15 @@ The same rule as a list of what it forbids, because a rule is easier to hold to 
 
 Two lines have to be readable off a diff or a page without asking anyone: **"name the accent, count its carriers"** and **"name the hero's subject and its job"**. Everything else in the rule is a list of the same kind.
 
+
+## CONFLICTS WITH / WINNER / LAYER
+
+**CONFLICTS WITH:** 14.8 (the eighteen-item AI-look audit).
+**WINNER:** 14.6 governs a page we ship; 14.8 governs a page we are judging; where both apply to the same page at the same moment, the stricter one wins and the report says which that was. On the accent row 14.6 is the stricter, because its sharpened form counts every carrier; on glass, gradients and the type scale 14.8 is the only one of the two that has a row at all.
+**LAYER:** the design rules, section 14, both scoped `[site]`.
+
+**Why the two exist side by side:** this file's five tells are the signature the tool leaves in the tab, the hero, the card row, the accent and the emoji. 14.8's eighteen are the same judgement with a score and thirteen more rows, written from a reel the owner sent on 24 Dec 2026 after he rejected our hairlines and boxed chrome - the case this file's five could not see. A page can pass all five here and still score 55 there.
+
 ## 2. Why it exists
 
 The reels are not about taste. They are about the fact that a page built by a tool, left to itself, comes out looking like every other page built by that tool, and that a visitor reads that sameness as "nobody decided anything here". The owner's own word for it, when he looked at the site, was that the design reads as AI-made. That is the incident this rule answers, and it is not a compliment about the code.
