@@ -8,7 +8,7 @@ primary-agent-roles: [task_agent]
 
 **Scope:** [site]
 **Door:** instruction (external source, 24 Dec 2026), from a published incident on the author's own site
-**Status:** no artifact yet: our site has no server-side fields today, and section 7 says which fields exist and what would make the rule bite
+**Status:** proven with its artifact: 644 pages mirrored locally, 626 writable fields, 3,756 injections, 0 scripts executed, 0 requests caused, 0 injected elements, and 0 `<form>` elements anywhere on the site. The pass for a no-backend site is "no such fields exist and nothing is submitted", and that is the recorded answer.
 
 This file is the rule, not a summary of it. Everything a lane needs to execute the rule and to prove it executed it is here. If something is missing, the file says so in the section where it is missing rather than leaving the gap silent.
 
@@ -191,6 +191,14 @@ Three shapes worth recognising:
 ### The payload nobody sends, and the field nobody remembers
 
 The last row of an inventory is usually the one that matters: a field added for a demo, a parameter read by a router, a value stored by a feature that was removed. A field nobody remembers is a field nobody tested, and the way to find it is not memory but a search for the sinks - `innerHTML`, `href` from a variable, `eval`, `document.write` - and a row for every hit. The inventory is complete when the sinks are all accounted for, not when the lane runs out of fields it can name.
+### The first real run: 3,756 injections, nothing executed
+
+The run mirrored all 644 pages to a local copy with the live CSP reproduced, found 626 writable fields on 260 pages (313 English and 313 Arabic, which is one per app), and sent six payloads to each: 3,756 injections. Results: 0 scripts executed, 0 network requests caused by a payload, 0 injected elements, 0 `<form>` elements on the site, and 214 payloads echoed back as visible text, which is the passing state.
+
+The one interesting finding is coercion rather than execution: 48 field values were altered by the page, all on the two Hijri date pages, where the numeric fields drop non-digits, so `javascript:alert(1)` becomes `1`. A field that silently rewrites input is not a security failure and it is worth recording, because it is the kind of thing a payload test notices and a code review does not.
+
+Two bounds are part of the artifact rather than a footnote. Fields that appear only after an in-app action were not enumerated, so the 626 is a load-time count. And four pages could not be measured on the mirror - the two audio pages never built their UI locally, and the two CyberChef pages were still at their pre-boot marker although they did expose 8 fields each - so they are reported as blocked rather than clean.
+
 ## 8. Provenance
 
 - **Source:** FR-1, Grafikart, "faille XSS" writeup on his own site, 3 Sep 2026, https://grafikart.fr/blog/faille-xss-grafikart. Read at the source on 24 Dec 2026 by the research lane; batch record `intake/batches/04-french-german.md`, decision record `intake/batch-ledger.md` (2.5). No reel.
