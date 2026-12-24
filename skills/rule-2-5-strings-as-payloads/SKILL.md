@@ -199,3 +199,16 @@ The last row of an inventory is usually the one that matters: a field added for 
 - **What is his:** the incident, the local-environment method, the hand qualification of findings, and the rule that production is not a test target with its three reasons.
 - **Where the claim was checked:** the post was read at its source on 24 Dec 2026. Our site's shape - static, 311 apps, no server, no accounts - is this repository's own record from the same day, and the CSP line is the Observatory measurement recorded in 2.2.
 - **What this file does not have:** a single payload result. No field on our site has been tested, and section 7 says so rather than implying a clean run.
+
+---
+
+## Verification status: proven, with bounds that travel with the numbers (24 Dec 2026)
+
+The payload test ran against a local mirror of 644 URLs with the live CSP reproduced, never against the live site. 260 pages carry fields, 626 writable fields, 3,756 injections. Result: 0 scripts executed, 0 network requests, 0 injected elements, 0 form elements created.
+
+The bounds are part of the result. A report that quotes the zeros without them is lying by omission:
+
+- Fields that only appear after an in-app action were not enumerated.
+- `/en/audio/` never built its UI on the mirror, so it is reported **blocked**, not clean.
+
+Artifact: `verification/four-checks-2026-12-24.md`, section 3.
