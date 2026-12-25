@@ -59,7 +59,7 @@ The two orders are also a defense against a specific failure of agent work: a la
 - **Where the number comes from:** `git log --diff-filter=A -- plan/` for the plan's first appearance, the check's output in the artifact, and the commit that carried the fix.
 - **What passing looks like:** "plan written 21:04, first skill committed 21:31, check `npx playwright test shelf` failed 3/5 at 21:12, passed 5/5 at 22:02".
 - **What failing looks like:** a fix commit with no failing state recorded; a plan file whose mtime is after the code commit; a test added in the same commit as the fix.
-- **Watch it fail first:** the site lane's own work tonight is the near miss. 8.1 was built and proven on a local build before any check was written for the live site, so the proof exists but the failing state does not - the check was never seen red. That is the pattern this rule forbids, and it happened in this repository's own lane.
+- **Watch it fail first:** the site lane's own work tonight is the near miss. 8.1 was built and proven on a local build before any check was written for the live site, so the proof exists but the failing state does not - the check was never seen red. That is the pattern this rule forbids, and it happened in this repository's own lane. The green has to be on the input restored rather than on a different one: a red from one tree and a green from another are two experiments, and 7.28 owns that pair while this rule owns the order.
 
 ## 5. The failure it prevents
 
