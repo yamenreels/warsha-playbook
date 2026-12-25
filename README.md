@@ -58,7 +58,7 @@ A reel that teaches nothing does not get a skill, a summary or a paraphrase. It 
 
 ## Guides are not rules
 
-`guides/` holds the procedures that enter before the work rather than after something breaks. A guide has no single failing check, so it does not gate a release; it fires when the job it describes comes up, and its acceptance check is what keeps it from being a guess. Two exist: `guides/security-checklist.md`, the twelve pieces for the day a card gets a login, and `guides/two-builders.md`, eight differences between a build that held and one that collapsed, written as a sequence a lane follows.
+`guides/` holds the procedures that enter before the work rather than after something breaks. A guide has no single failing check, so it does not gate a release; it fires when the job it describes comes up, and its acceptance check is what keeps it from being a guess. Three exist: `guides/security-checklist.md`, the twelve pieces for the day a card gets a login; `guides/two-builders.md`, eight differences between a build that held and one that collapsed, written as a sequence a lane follows; and `guides/dashboard-audit.md`, five passes over a product screen for the five signs it was generated rather than designed, each with its fix and its check.
 
 ## Status
 
