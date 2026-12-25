@@ -43,7 +43,7 @@ The door lane found all four shapes in one day, which is the argument for statin
 What the rule protects is not the card. It is the ledger. A ledger row is a claim that a named instrument judged a named thing at a named commit, and the moment one row is green without a red pair, every other green in the file becomes a sentence someone wrote rather than a measurement someone ran. The lane's own accounting shows how fast that happens: patching a gate invalidates the rows that pin its bytes, and the row count went 25 to 14 to 19 in one evening as gates were edited and re-walked. A lane that edits a gate and keeps its rows is not saving work; it is spending the ledger.
 
 - **Door:** incident, then instruction. The incident is the door lane's 101 gates on 25 Dec 2026. The instruction is the freeze at `3190b0e4` and the rule written into `.release-state.md` the same hour: a gate defect goes into the lane record and waits, unless it is a false red blocking a lane.
-- **My reading:** the general form is his sentence, written into the lane record in these terms. What is mine in this file is the four shapes organised as one rule with four cases, the two-run requirement with its same-bytes condition, the status vocabulary of section 11, the three questions that sort a red in section 12, and the paste line. The numbers in section 7 are the lane's own measurements, quoted with the commits they came from.
+- **My reading:** the general form is his sentence, written into the lane record in these terms. What is mine in this file is the four shapes organised as one rule with four cases, the two-run requirement with its same-bytes condition, the status vocabulary of section 12, the three questions that sort a red in section 10, and the paste line. The numbers in section 7 are the lane's own measurements, quoted with the commits they came from.
 
 What it protects, in one sentence: the difference between "we checked" and "we ran something".
 
@@ -70,7 +70,7 @@ What it protects, in one sentence: the difference between "we checked" and "we r
    - The cheap version, when a full parser is unavailable: strip comments and string/template/regex bodies before counting, and then assert the count you expect against a file whose shape you know. A count that cannot be checked against a known file is a count nobody can trust.
    - The expensive version, which is the right one when the answer matters: use the language's own parser (`node --check` for syntax, `acorn` or the TypeScript compiler for declarations) and ask for the declaration rather than for the braces.
 5. **Name the property, then find the measure, in that order.** Write the sentence the gate is testing ("the label is not clipped by its box"), then the property that sentence is about ("the label's text range falls inside the button's border box"), then the numbers that carry it (`range.left >= box.left && range.right <= box.right`, with `getClientRects()` or `Range.getBoundingClientRect()`). Only then look for a cheaper number. `scrollWidth > clientWidth` is cheaper and it is a different property: on a flex control it reports the content's unshrunk width, which is larger than the box even when the content is drawn whole.
-6. **Show it failing on a broken input.** Break the input in the way the gate names, run the gate, and record the failure line, the command, and the exit code. The break is the defect, not an invention: a clip injected with `max-width: 40px`, a budget overrun injected with 200 KB of junk, a missing file renamed away. A staged failure that the gate was written to catch is legitimate; a failure invented to satisfy the rule is fiction with a screenshot.
+6. **Show it failing on a broken input.** Break the input in the way the gate names, run the gate, and record the failure line, the command, and the exit code. The break is the defect, not an invention: a clip injected with `max-width: 40px`, a budget overrun injected with 200 KB of junk, a missing file renamed away. A staged failure that the gate was written to catch is legitimate; a failure invented to satisfy the rule is fiction with a screenshot. Section 11 names the two kinds of break and the claim each one carries: breaking the card proves the gate catches the defect, and breaking the expectation proves only that it can fail.
 7. **Show it passing on the same input restored.** Restore the bytes, run the same gate again, and record the pass line. Same session, same bytes, same instrument: the two runs are one experiment, and a red from Monday with a green from Friday is two experiments with a week of edits between them.
 8. **Write the third status where the third status is true.** A gate that cannot reach its first case in the conditions it runs in is `unproven`, with the reason and what would move it: "navigation timeout of 60 s twice inside a slice; two 60 s navigations do not fit in a 100 s slice; clean 9/9 standalone twice; comes off on two consecutive greens in the walk's own conditions". It is not `red`, it is not `green`, and it does not become `green` because a standalone run passed.
 9. **Re-calibrate when the bytes change.** A gate is edited, so its rows are void: re-run the two directions and re-earn the rows. The lane that patches a gate mid-walk pays for it in rows, and the honest response is to batch gate edits so the walk is invalidated once rather than once per gate.
@@ -134,7 +134,7 @@ red "<line>" / green "<line>" (same session <yes|no>); status <green|red|unprove
 - **Source:** the door lane's record `.release-state.md`, section "The rule the door keeps rediscovering (2026-12-25)", at commit `3190b0e4` in the shell/apps repo; the lane's reports to the parent of the same day, quoted with their commits (`d3135802` for the quarantine, `713b630a` and `9a57fd54` for the earlier lane rules).
 - **Transcript status:** no reel and no audio for this rule. The sentences are the owner's and the lane's, written in the lane record in the same words used here, and the numbers are the lane's own measurements rather than a reconstruction.
 - **What is his:** the general form ("a gate is only evidence if it can be shown to fail on a broken input and pass on a good one"), the four shapes, the freeze at `3190b0e4`, and the sentence that unproven must never be written down as green. The lane's own serial rule for browser gates, written into the lane record at `713b630a` and carried here in section 10, is his too: chrome gates serial, pure-node gates batched. The lane's two remaining scheduling rules - a red closes only on two consecutive greens in the walk's own conditions, and a mostly-red lane stops with its first quoted red - stay in the lane record, because they govern that walk's order rather than any gate's credibility.
-- **What is mine:** the organisation of the four shapes into one rule, the two-run requirement with its same-bytes and same-session conditions, the marker-then-cwd resolution order, the property-then-measure order, the status vocabulary, the three questions in section 12, and the paste line.
+- **What is mine:** the organisation of the four shapes into one rule, the two-run requirement with its same-bytes and same-session conditions, the marker-then-cwd resolution order, the property-then-measure order, the status vocabulary, the three questions in section 10, and the paste line.
 - **Where the claim was checked:** the clipping pair was re-read from the lane's own proof run of 25 Dec 2026 (`max-width: 40px` injected, both measures clipped; as served, old clipped and range not). The root and parse cases are quoted from the lane's report and its commit messages, which name the gates and the line numbers. The queue position is the parent's message of 13:08 on 25 Dec 2026.
 - **What this file does not have:** a recorded pass-after-injection pair for the root and the parse repairs, and a runner that hashes each gate and refuses a stale row. Both are named in section 3 and section 4 as the artifacts that would turn the instruction half of the status line into proof.
 
@@ -160,7 +160,27 @@ A red is not one thing. The door lane's three reds at the freeze were a real car
 
 **The one red that is neither the card nor the gate: contention.** Three gates in the door lane failed only inside the walk. `gate-absolutevalue` failed twice with "could not set up the case - Navigation timeout of 60000 ms exceeded"; `gate-days` and `gate-division` threw "Attempted to use detached Frame" under load. Standalone, on the same bytes, each passed: `absolutevalue` clean 9/9 twice in 15 seconds, from the tree and from `/tmp`; `division` twice in a row and three times back to back in 15 to 25 seconds each. What the failing runs shared was a box carrying leftover browsers from gates killed mid-slice, 41 live chrome processes measured. The rule the lane wrote for itself the same day (commit `713b630a`) is this: chrome gates serial, never alongside the walk or each other; pure-node gates may be batched; and a red of this kind is retired on two consecutive greens in the walk's own conditions, not on a standalone pass. The distinction it protects is the one this section exists for: a red that cannot be reproduced in the conditions it claims is not evidence about the card, and writing it as one sends a lane to patch a card that renders correctly.
 
-## 11. The status vocabulary
+## 11. Two plants, two claims
+
+A gate is proved by a plant: something broken on purpose, then the gate run against it. There are two kinds, and they prove two different sentences. The lane's plant files already ask for the failure line the gate printed; this section names which claim that line can carry.
+
+**A plant that breaks the card.** The defect the gate names is put into the thing the gate judges: a clip injected with `max-width: 40px`, 200 KB of junk added to a route, a marker file renamed away from the root the gate resolves. The gate fails, on the line that names the defect. What that proves is **the gate catches the defect**: the instrument, the card and the assertion were all exercised, and the failure came from the card.
+
+**A plant that breaks the expectation.** One character is changed in what the gate asserts, or a case is deleted from the gate, so the gate fails while the card is right. What that proves is only that **the gate can fail**: that it can print `FAIL`, exit non-zero, and that the harness reaches it. It says nothing about the card, because the card was never broken.
+
+Both are useful. Only the first is evidence about the card, and a gate whose only plant is the second has been proved to fail, not to catch.
+
+**The two labels, in these words, are the vocabulary a report must use:**
+- **"proved it can fail"** - the plant broke the expectation; the card was correct; the gate printed `FAIL`. The record names the expectation that was broken and says the card was not.
+- **"proved it catches the defect"** - the plant broke the card; the gate printed `FAIL` on the line that names the defect; and the same bytes passed once the plant was removed.
+
+**Where a card can only carry the weaker plant, the report says so.** Some cards have no injectable defect within reach: a failure that needs a real device, a gate whose input is a remote service, a card that cannot be broken without touching production. Then the record carries "proved it can fail" with the reason the stronger plant is unavailable, and the stronger sentence is not written. Rounding up from the weaker plant to the stronger is the move this rule exists to stop, and it is how a suite ends up green on a card that was never broken on purpose.
+
+**The same shape without a plant, from the same day.** The bracket counter failed because it miscounted a regex literal: the card was right and the expectation was wrong, so its failure proved that the checker could print a failure and nothing about the card. That is why the repair was to the checker. Reading that failure as a card defect is how 101 gates were reported as broken cards before the root was fixed.
+
+**One plant is not the other, and the two are not additive.** A gate with both plants is stronger than a gate with the card plant alone only in that the second tells you the harness runs at all; the evidence about the card comes from the first. A report that lists "two plants, both fail" without saying which one broke the card has listed two runs and one claim.
+
+## 12. The status vocabulary
 
 Four words, and the ledger uses them rather than adjectives:
 
@@ -171,13 +191,13 @@ Four words, and the ledger uses them rather than adjectives:
 
 **The one prohibition:** unproven is never written as green. Not "green, with a caveat", not "passing in practice", not "should pass". A ledger that needs a caveat on a green has an unproven row wearing the wrong word, and the next lane reads only the word.
 
-## 12. Two objections a lane will raise
+## 13. Two objections a lane will raise
 
 **"The gate passed every time we ran it, so it works."** That is one direction, and it is the direction a broken gate also produces. The `scrollWidth` line passed on 15 gates; `gate-chunks` passed on the layout it was written in. The second direction costs one injected defect and one restored run, and it is the only thing that separates a gate from a description.
 
 **"Breaking it on purpose is testing the test, and we do not have time."** It took ten minutes on the clipping family and it is the ten minutes that stopped 15 gates from going red on a good label the week the scope widened. The alternative is not less work; it is the same work done later, by whoever is tired of the false red, usually by deleting the assertion.
 
-## 13. How this rule meets the repository's other rules
+## 14. How this rule meets the repository's other rules
 
 - **7.2 (the acceptance is written before the lane runs)** owns the check's shape: what is measured, with what instrument, what passing and failing look like. 7.28 owns whether the instrument can produce both answers. 7.2's "watch it fail first" is this rule's first direction, and it now names the second.
 - **7.13 (plan first, test first)** owns the order: red before green. 7.28 adds that the green has to be on the input restored, not on a different one.
@@ -187,13 +207,13 @@ Four words, and the ledger uses them rather than adjectives:
 - **7.21 (fail fast, log to a file)** is why an unproven gate must print its reason rather than hang: a slice that times out silently costs a slice and teaches nothing.
 - **7.24 (three attempts is a stop)** applies to a gate that keeps failing in a different way each run: after three, the finding is about the instrument and the lane reports it rather than patching a fourth time.
 
-## 14. The one thing a parent should do with this rule
+## 15. The one thing a parent should do with this rule
 
 When a lane reports a green, ask for the red pair. One question, two lines of output, and it sorts every green in the report into a measurement or a sentence. When a lane reports a red, ask whether the gate reached its first case, and if the answer is a timeout or a thrown guard, ask for the standalone run before the card gets patched.
 
 **And when a lane reports a defect in a gate**, the answer is not to patch it quietly in the middle of a walk: the patch invalidates every row that pins the gate's bytes, and the row count is the thing the walk is earning. Batch the gate edits, re-run the two directions, and re-earn the rows in one pass. The lane's own evening is the argument: 25 rows became 14 became 19 as gates were edited and re-walked, and the walk spent the evening re-earning what the patching had spent.
 
-## 15. Closing
+## 16. Closing
 
 A gate is a promise that something was judged. The four shapes in this file are the four ways that promise gets made without being kept: the wrong tree, the counted source, the number that is not the property, and the verdict that arrived before the first case. The rule is one sentence, and the work is two runs: break it, watch it fail, restore it, watch it pass. Where the two runs cannot be made, the honest word is `unproven`, and the ledger is worth more with that word in it than with a green that cannot fail.
 
