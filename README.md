@@ -62,6 +62,10 @@ A reel that teaches nothing does not get a skill, a summary or a paraphrase. It 
 
 ## Status
 
-Three rule skills are written in full, chosen to prove the shape across the range: 5.5 (mechanical, site), 7.1 (behaviour, agents), 6.4 (judgment, with a price boundary). Batch 1 of the remaining port added five more: 7.20, 5.12, 7.22, 7.24 and 14.5. The other rules are indexed and not yet written. Seventeen rule skills are written in full: the three that proved the shape, batch 1 (7.20, 5.12, 7.22, 7.24, 14.5) and batch 2 (7.17, 7.18, 7.16, 2.5). Three guides are written (`security-checklist.md`, `two-builders.md`, `dashboard-audit.md`); they are procedures, not rule skills, and the 5,000-word floor does not apply to them.
+**Fifty rule skills are written in full.** `ls -d skills/*/ | wc -l` returns 50 at this commit, and every one carries a `SKILL.md` of at least 5,000 words in the eight-section shape: the three that proved the shape (5.5, 7.1, 6.4), the ten batches that followed, and the rules that arrived one at a time since (14.8, H17, and 7.28 on 25 Dec 2026, the newest). The rest of the map is not written, and the index says which is which: of its 87 entries, 50 point at a written skill, 8 are rules that arrived before their skill and live in `intake/`, 6 are owed with their artifact and producer named in `intake/owed-rules.md`, 21 are **not written**, and 2 are held with their trigger named and are not owed a skill until the stack changes (H12, H13).
+
+Three guides are written (`security-checklist.md`, `two-builders.md`, `dashboard-audit.md`); they are procedures, not rule skills, and the 5,000-word floor does not apply to them.
+
+Every number in that paragraph is derived rather than remembered: the directory count, the word count of each skill, and the five categories counted from the index's two tables. A skill written or a rule added changes them, and this paragraph is part of the change.
 
 Nothing in this repository is a plan. Every file in `skills/` is either written and checked against its own template, or listed as not written.
