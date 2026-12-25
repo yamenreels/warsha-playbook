@@ -57,6 +57,7 @@ The failure mode is subtle and it is not laziness. A lane that has done careful 
 - **What passing looks like:** a brief with the four fields filled; a first action after the brief; a report whose sections match the check's lines; a revision, if any, dated with its reason.
 - **What failing looks like:** a brief that says "make it better"; a check that appears for the first time in the final report; a check whose failing state is "not good enough"; a lane that reports a number the check did not ask for as if it were the acceptance.
 - **Watch it fail first:** the repository's own example. The four browser checks were written before they ran, and when they ran, four rules changed status - 14.5, 2.5, 5.10 and 5.5 - and one of them changed to "not applicable" rather than "proven", because the check found zero images to check. A check written after the work would have reported four passes.
+- **And watch it pass on a good input, which is the other half:** a check that has only ever been seen failing may be firing on correct output, and that is the failure that gets a real assertion deleted by whoever is tired of it. The pair is one red and one green, on the same bytes, in the same session. This rule owns the check's shape and its timing; 7.28 owns whether the instrument can produce both answers, and a check with one direction is half a check.
 
 **The report line a lane pastes:**
 
@@ -219,7 +220,7 @@ Some tasks have no metric, and a lane that invents one produces a check that mea
 Three minutes, four questions, and each one has caught a bad check in this repository:
 
 1. **Can the instrument be run today?** If not, the check is a plan for a check, and the brief says who builds the instrument. Tonight's example: the throttled profile had no instrument (no CPU throttling in the surface, the PageSpeed API rate-limited), so the acceptance for that half became "owed, with the substitute named".
-2. **Has the instrument been seen failing?** Run it on something that should fail. A DOM query written against the wrong document printed 1,200 where the answer was 5,865, and the only way to know was to run it on a page whose answer was known.
+2. **Has the instrument been seen failing, and seen passing?** Run it on something that should fail and on something that should pass. A DOM query written against the wrong document printed 1,200 where the answer was 5,865, and the only way to know was to run it on a page whose answer was known. Both directions, because a check can be wrong either way: the door lane's clipping line passed 15 gates on 25 Dec 2026 and fired on a label that was drawn whole (7.28).
 3. **Is the passing value one number?** If two numbers could both be "passing", the check will be argued about. Split it.
 4. **Does the artifact the check names exist as a path?** "A screenshot" is not a path; `/downloads/<name>.png` is. A check whose artifact has no path produces a report that says the artifact exists.
 
