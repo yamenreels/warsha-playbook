@@ -15,6 +15,8 @@ A flex or grid child defaults to a minimum of its content's width, which is why 
 
 Eight in one day, and each one is the same shape at 320: a two-column option grid, a three-column hours row, a bottom bar with `flex: 1 1 auto`, five stacked page tiles, and three more of the same family across the two lanes. None of them involved zoom, a large font or an unusual device; the content was simply longer than the box on the phone the card was built for.
 
+And one of them was invisible until a file was attached: vsharpen's preview kept the clip's intrinsic width instead of scaling to its container, so `video#vid` sat 320 wide inside a 268 stage, 38px past the card's right edge at 320. **The repair was a selector and not a declaration:** `max-width: 100%` was already in the card CSS, written as `#app .wframe video` since the card landed, and the markup has no `.wframe` wrapper, so the rule had never matched anything (7.28 section 17, the tenth species). At 390 the stage plus the shell's padding still fits, and on an empty card there is nothing to overflow, so the check has to run with a fixture attached at 320 - the same lesson as 7.28's fixture-in-before, arriving from the layout side.
+
 ## The check a lane runs
 
 The overflow half of the ink-bounds test, which reds when ink leaves its control and when a control hides its own content (`scrollHeight > clientHeight`). Run it at 320, 360 and 390, in both languages, on a fresh page.

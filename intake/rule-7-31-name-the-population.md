@@ -9,6 +9,8 @@
 
 A check that reports a number names the set it counted over, and the command that produced the number enumerates that same set. A number whose set is unnamed is a number about whatever the tool happened to see, and a green computed over an empty or partial set is not weak evidence: it is no evidence wearing a result's clothes.
 
+**A population can be a state, not only a set.** vsharpen's gate asserted 23 things about the opening state, all green, while the defect it could not see needed a file attached and a 320px width - `video#vid` 320 wide inside a 268 stage, 38px past the card's right edge. The population the sentence implied was "the card"; the population the gate enumerated was "the card as it opens". A check that names its state - which state, with which fixture - cannot make that mistake quietly, which is why 7.28's fixture-in-before and this rule are read together.
+
 Stated as what it forbids:
 
 - It is broken by "0 uncalled", "all pages", "nothing missing", "78/78 wired" with no statement of what was searched.
