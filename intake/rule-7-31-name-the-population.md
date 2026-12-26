@@ -27,7 +27,7 @@ Stated as what it forbids:
 1. The sentence names the set: which tree, which build, which list, at which commit.
 2. The command that produced the number enumerates that set, and its output is in the record: the count of members it walked, not only the count that passed.
 3. A set that cannot be enumerated is written as an unknown population with the reason, and never as a pass.
-4. The set excludes runs that produced no verdict. A gate that threw is **no verdict**, counted apart from a FAIL: 58 of 67 with one no-verdict, never 59 of 67 with a failure among them. A summary that adds a crash to the failures is arithmetic over a set that includes things which are not verdicts, and it reads as diligence rather than as the instrument breaking.
+4. The set excludes runs that produced no verdict. The mechanical test is the case line: a gate that fails on an assertion prints `cases: N/N`, and a gate that throws prints no case line at all, so "non-zero exit with no cases line" is a no-verdict without anyone reading the message. Count it apart from a FAIL: 58 of 67 with one no-verdict, never 59 of 67 with a failure among them. A summary that adds a crash to the failures is arithmetic over a set that includes things which are not verdicts, and it reads as diligence rather than as the instrument breaking.
 
 Runnable as: the sentence, the command, and the two counts - members walked and members that failed. A record with one number and no set has not applied the rule.
 
