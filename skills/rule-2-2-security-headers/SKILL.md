@@ -223,7 +223,7 @@ Three examples of the pattern:
 
 **17.1 The green count.** Eleven headers present, all permissive. The scan passes, the reader relaxes, the page is unprotected. This is the repository's own near miss, and the answer is that the count is not the check - the values are.
 
-**17.2 The blind gate.** The check reads the same file as the header, so a mistake in the file is a mistake in the check. The answer is the canary on the live paths, and there is no substitute for it: any check that derives its expectation from the artifact it is checking is not a check.
+**17.2 The blind gate.** The check reads the same file as the header, so a mistake in the file is a mistake in the check. The answer is the canary on the live paths, and there is no substitute for it: any check that derives its expectation from the artifact it is checking is not a check. (7.28 now carries this shape in its taxonomy, section 17, and its inverse - a check that asserts the echo against the source that fed it. The canary is the repair specific to headers and stays here.)
 
 **A third, rarer:** the header that breaks the page and nobody notices, because nobody ran the action after the deploy. The canary's second half - run the app's main action - is what catches it.
 
